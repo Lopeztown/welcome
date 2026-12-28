@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Welcome Book ClickSardegna</title>
+<meta name="claude:search" content="Welcome book multilingue per gli ospiti delle case vacanza ClickSardegna in Sardegna. L'ospite sceglie lingua e zona (Alghero, Porto Cervo, Porto Rotondo) e trova check-in, regole, raccolta differenziata, check-out, spiagge, ristoranti, emergenze e contatti WhatsApp. Pagina per telefono con foto del mare, menu a icone e colori blu ClickSardegna, simile a una guida di benvenuto digitale.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600;700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--blue:#1d6fb8;--deep:light-dark(#0f4a80,#0b2e50);--sea:#16b3c6;--sun:#ff8a4c;
+--bg:light-dark(#ffffff,#0d1b29);--soft:light-dark(#eef6fc,#132a40);--card:light-dark(#ffffff,#16304a);
+--ink:light-dark(#10283f,#e8f1f9);--mute:light-dark(#4d6378,#a9bccd);--line:light-dark(#d6e6f3,#244563)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--blue)}
+:root[data-theme=dark] a,:root:not([data-theme=light]) a{color:light-dark(var(--blue),#7cc4f5)}
+h1,h2,h3{font-family:"Josefin Sans",system-ui,sans-serif;line-height:1.08;margin:0}
+h2{font-size:clamp(32px,6vw,46px);font-weight:600;color:light-dark(var(--blue),#8fcdf7)}
+h3{font-size:22px;font-weight:600;margin-top:28px;margin-bottom:8px}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+
+/* top bar */
+header{position:sticky;top:0;z-index:20;background:light-dark(rgba(255,255,255,.94),rgba(13,27,41,.94));backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+header .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;min-height:60px;padding-block:8px}
+@media(max-width:620px){.langs{width:100%;margin-left:0}}
+.logo{font-family:"Josefin Sans",sans-serif;font-size:22px;letter-spacing:.02em;color:light-dark(var(--blue),#8fcdf7);text-decoration:none;white-space:nowrap;display:flex;align-items:flex-end}
+.logo b{font-weight:400}.logo span{font-weight:300}
+.logo i{position:relative;font-style:normal;display:inline-block}
+.logo i::before{content:"";position:absolute;left:-1px;right:-1px;top:-7px;height:8px;border:2px solid currentColor;border-bottom:0;border-right:0;transform:skew(-30deg) scaleX(.55) rotate(0);display:none}
+.logo svg{width:15px;height:8px;position:absolute;top:-6px;left:50%;transform:translateX(-50%)}
+.langs{margin-left:auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.langs::-webkit-scrollbar{display:none}
+.langs button{flex:none;font:700 14px "Nunito Sans",sans-serif;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:20px;min-width:44px;height:36px;padding:0 10px;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+
+/* hero */
+.hero{position:relative;min-height:min(78vh,720px);display:flex;align-items:flex-end;color:#fff;background:#1d6fb8 url(img/hero.jpg) center/cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,74,128,0) 30%,rgba(15,74,128,.88) 100%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-bottom:34px}
+.hero h1{font-size:clamp(40px,8.5vw,72px);font-weight:600;max-width:12ch}
+.hero p{font-size:19px;max-width:40ch;margin:12px 0 22px}
+.zones{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,118px),1fr));gap:6px;background:rgba(255,255,255,.16);padding:6px;border-radius:16px;max-width:760px}
+.zones button{font:700 15px "Nunito Sans",sans-serif;border:0;border-radius:12px;min-height:48px;background:transparent;color:#fff;cursor:pointer;padding:6px}
+.zones button[aria-pressed=true]{background:#fff;color:var(--blue)}
+.zlabel{font-size:14px;font-weight:700;opacity:.9;margin-bottom:6px}
+
+/* icon menu */
+.menu{background:var(--blue);padding:26px 0 30px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.grid a{color:#fff!important;display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:#fff;font-weight:700;font-size:14px;text-align:center;line-height:1.2}
+.grid a span:first-child{width:100%;aspect-ratio:1;max-width:96px;border-radius:24px;background:#fff;display:grid;place-items:center;box-shadow:0 6px 0 rgba(0,0,0,.12)}
+.grid svg{width:46%;height:46%;stroke:var(--blue);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+.note{background:#fff4ec;color:#7a3810;border-radius:12px;padding:12px 16px;font-size:15px;margin:18px 0 0}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+section.alt{background:var(--soft)}
+.lead{font-size:19px;color:var(--mute);max-width:62ch;margin:14px 0 0}
+.big{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:22px 0 6px}
+.big strong{font-family:"Josefin Sans",sans-serif;font-size:clamp(56px,12vw,92px);font-weight:700;line-height:1;color:var(--sun)}
+.big span{font-size:18px;font-weight:700}
+ul.list{padding-left:0;list-style:none;margin:16px 0 0;max-width:70ch}
+ul.list li{position:relative;padding:9px 0 9px 30px;border-bottom:1px dashed var(--line)}
+ul.list li::before{content:"";position:absolute;left:4px;top:18px;width:10px;height:10px;border-radius:50%;background:var(--sea)}
+ul.list li:last-child{border-bottom:0}
+
+/* fee steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:22px 0 8px}
+.steps div{border-radius:14px;padding:14px 10px;text-align:center;color:#fff;background:var(--blue)}
+.steps div:nth-child(1){background:#17a36b}
+.steps div:nth-child(2){background:#2f8fd6}
+.steps div:nth-child(3){background:#1d6fb8}
+.steps div:nth-child(4){background:var(--sun)}
+.steps b{display:block;font-size:clamp(20px,4.5vw,30px);font-family:"Josefin Sans",sans-serif}
+.steps small{font-size:13px;font-weight:700;opacity:.95}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column}
+.card>.btns{margin-top:auto;padding-top:12px}
+.card h4{margin:0 0 4px;font-size:18px}
+.badge{display:inline-block;background:#fff3ec;color:#c2541b!important;border-radius:10px;padding:4px 10px;font-size:13.5px!important;font-weight:700;margin:2px 0 8px!important}
+.card.pic{padding-top:0;overflow:hidden}
+.vimg{display:block;max-width:none;width:calc(100% + 36px);margin:0 -18px 14px;aspect-ratio:16/9;object-fit:cover}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:22px;font-weight:800;font-size:15px;text-decoration:none;background:var(--blue);color:#fff!important}
+.btn.wa{background:#1fa855}
+.btn.ghost{background:transparent;color:light-dark(var(--blue),#8fcdf7)!important;border:2px solid currentColor}
+.photo{height:clamp(220px,42vw,460px);background:center/cover;position:relative}
+.photo figcaption{position:absolute;left:0;bottom:0;padding:10px 18px;color:#fff;font-weight:700;font-size:14px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+
+/* waste */
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:22px 0 10px}
+.day{border-radius:12px;background:var(--card);border:1px solid var(--line);padding:8px 4px;min-height:132px;display:flex;flex-direction:column;gap:5px;align-items:stretch}
+.day>b{text-align:center;font-size:14px}
+.chip{border-radius:8px;color:#fff;font-size:12px;font-weight:800;padding:6px 3px;text-align:center;line-height:1.15;overflow-wrap:anywhere}
+.u{background:#8a5a2b}.c{background:#2b6fd6}.v{background:#1e9a52}.s{background:#6b7480}.p{background:#e6b400;color:#3b2f00}.n{background:#8e5bc7}
+@media(max-width:560px){.week{grid-template-columns:repeat(2,minmax(0,1fr))}.day{min-height:0;flex-direction:row;flex-wrap:wrap;align-items:center;padding:8px}.day>b{width:100%;text-align:left}.chip{flex:1}}
+.times{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:18px}
+.times div{border-radius:16px;padding:16px;background:var(--deep);color:#fff}
+.times b{display:block;font-family:"Josefin Sans",sans-serif;font-size:28px;margin:4px 0}
+.warn{border-left:5px solid var(--sun);background:var(--card);border-radius:0 14px 14px 0;padding:14px 16px;margin-top:20px}
+.eco{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:12px 0;border-top:1px dashed var(--line)}
+.eco:first-of-type{margin-top:10px}
+.eco span{grid-column:1;color:var(--muted);font-size:.93em}
+.eco .btn{grid-row:1/3;grid-column:2;margin:0}
+.eco em{font-style:normal;background:var(--sun);color:#fff;border-radius:999px;padding:1px 8px;font-size:.78em;margin-left:6px;vertical-align:2px}
+.small{font-size:.88em;color:var(--muted);margin:10px 0 0}
+
+.ins{background:linear-gradient(135deg,#0f4a80,#1d6fb8);color:#fff;border-bottom:0}
+.ins h2{color:#fff}.ins .lead{color:#e3f0fb}
+.clock{display:inline-flex;align-items:center;gap:10px;background:var(--sun);color:#fff;font-weight:800;border-radius:30px;padding:8px 16px;margin:18px 0 4px;font-size:16px}
+.ins .card{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff}.ins .card p{color:#e3f0fb}.ins .card b{font-family:'Josefin Sans',sans-serif;font-size:26px;display:block;margin:2px 0}
+.ins .btn{background:#fff;color:#0f4a80!important}.ins small{display:block;margin-top:14px;color:#cfe3f5;font-size:13px}
+.zonehead{display:grid;gap:22px;align-items:center}
+@media(min-width:820px){.zonehead{grid-template-columns:1.1fr 1fr}}
+.zonehead img{border-radius:22px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.tag{display:inline-block;background:var(--sea);color:#fff;font-weight:800;font-size:13px;border-radius:20px;padding:3px 10px;margin-bottom:8px}
+.todo{font-size:14px;color:var(--mute);font-style:italic;margin-top:10px}
+
+.sos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:20px}
+.sos a{border-radius:16px;background:#d8342c;color:#fff!important;text-decoration:none;text-align:center;padding:14px 4px}
+.sos b{display:block;font-family:"Josefin Sans",sans-serif;font-size:clamp(28px,7vw,40px);line-height:1}
+.sos small{font-size:13px;font-weight:700}
+
+footer{background:var(--deep);color:#fff;padding:40px 0 calc(40px + env(safe-area-inset-bottom))}
+footer a{color:#fff!important}
+footer .logo{color:#fff}
+footer p{opacity:.9;margin:10px 0 0;font-size:15px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#top" aria-label="ClickSardegna"><b>CLICK</b><span><i>S<svg viewBox="0 0 15 8" aria-hidden="true"><path d="M1 7.5 7.5 1 14 7.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></i>ARDEGNA</span></a>
+  <nav class="langs" id="langs" aria-label="Lingua / Language"></nav>
+</div></header>
+
+<div id="top" class="hero"><div class="wrap">
+  <h1 id="h1">Benvenuti in Sardegna</h1>
+  <p id="hsub">Tutto quello che serve per la vostra vacanza, in un'unica pagina.</p>
+  <div class="zlabel" id="zlabel">La vostra zona</div>
+  <div class="zones" id="zones" role="group"></div>
+</div></div>
+
+<nav class="menu" aria-label="Menu"><div class="wrap"><div class="grid" id="grid"></div><div id="tr"></div></div></nav>
+
+<main id="main"></main>
+
+<footer><div class="wrap">
+  <a class="logo" href="#top"><b>CLICK</b><span>SARDEGNA</span></a>
+  <p>Dr. Maria Mercedes Lopez · info@clicksardegna.it · <a href="https://www.clicksardegna.it">www.clicksardegna.it</a></p>
+  <p id="fnote"></p>
+</div></footer>
+
+<script>
+{
+const IC={
+checkin:'<path d="M14 10a4 4 0 1 1-4-4"/><circle cx="15.5" cy="8.5" r="3.5"/><path d="M12.5 11 4 19.5M7 16.5l2 2M5.5 18l1.5 1.5"/>',
+arrivo:'<path d="M2 16l20-6-3-3-6 2-6-5-2 1 4 5-5 2-2-1-1 1z"/><path d="M3 20h18"/>',
+park:'<rect x="4" y="3" width="16" height="18" rx="4"/><path d="M10 17V7h3a3 3 0 0 1 0 6h-3"/>',
+wifi:'<path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/>',
+regole:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>',
+rifiuti:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/>',
+checkout:'<rect x="6" y="7" width="12" height="13" rx="2"/><path d="M9 7V4h6v3M9 11v6M15 11v6M8 20v1.5M16 20v1.5"/>',
+spiagge:'<path d="M12 3a8 8 0 0 0-8 8h16a8 8 0 0 0-8-8zM12 11v9"/><path d="M3 21c2-1.3 4-1.3 6 0s4 1.3 6 0 4-1.3 6 0"/>',
+mangiare:'<path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5a2 2 0 0 0 4 0V3M17 21V3c-2 1-3 4-3 7h3"/>',
+spesa:'<path d="M3 4h2.5l2.2 11h10.6L20.5 7H7"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>',
+sos:'<path d="M12 3l9 16H3z"/><path d="M12 9v5M12 17v.5"/>',
+contatti:'<path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/>'};
+const MENU=['checkin','arrivo','park','wifi','regole','rifiuti','checkout','spiagge','mangiare','spesa','sos','contatti'];
+const LANGS=[['it','IT','Italiano'],['en','EN','English'],['de','DE','Deutsch'],['fr','FR','Français'],['es','ES','Español'],['pl','PL','Polski']];
+const map=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const wa=n=>'https://wa.me/'+n.replace(/\D/g,'');
+const tel=n=>'tel:'+n.replace(/\s/g,'');
+const TEAM_AHO=[['Mercedes','+39 347 915 5402'],['Claudia','+39 334 212 9919'],['Jesus','+39 389 905 1064'],['Silvana','+39 342 621 4950'],['Pina','+39 377 576 1441'],['Loredana','+39 328 881 7360']];
+const ANTO=['Antonietta','+39 338 396 9010'];
+
+/* ---------- testi ---------- */
+const T={
+it:{
+ h1:'Benvenuti in Sardegna',hsub:"Tutto quello che serve per la vostra vacanza, in un'unica pagina.",zlabel:'La vostra zona',
+ menu:{checkin:'Check-in',arrivo:'Come arrivare',park:'Parcheggio',wifi:'Wi-Fi',regole:'Regole',rifiuti:'Rifiuti',checkout:'Check-out',spiagge:'Spiagge e gite',mangiare:'Ristoranti e bar',spesa:'Spesa',sos:'Emergenze',contatti:'Contatti'},
+ maps:'Mappa',call:'Chiama',open:'Apri',
+ checkin:`<h2>Check-in</h2>
+  <div class="big"><strong>16:00</strong><span>dalle 16:00 alle 21:00 il check-in è gratuito</span></div>
+  <p class="lead">Vi accoglie di persona il vostro referente locale. Se siete in ritardo, avvisatelo su WhatsApp.</p>
+  <div class="steps"><div><b>16–21</b><small>gratis</small></div><div><b>25 €</b><small>21:00–22:00</small></div><div><b>50 €</b><small>22:00–24:00</small></div><div><b>80 €</b><small>dopo mezzanotte</small></div></div>
+  <ul class="list">
+   <li><b>Arrivo anticipato:</b> possibile solo se la notte prima la casa è libera. Altrimenti l'orario resta quello indicato alla prenotazione.</li>
+   <li><b>Documenti:</b> servono i documenti d'identità di tutti gli ospiti, è obbligatorio per legge.</li>
+   <li><b>Tassa di soggiorno e deposito cauzionale</b> si pagano sempre <b>in contanti all'arrivo</b>. Gli importi sono indicati nel canale in cui avete prenotato.</li>
+  </ul>`,
+ arrivo:`<h2>Come arrivare</h2>
+  <div class="cards">
+   <div class="card"><h4>In aereo</h4><p>Alghero (AHO) · Olbia (OLB) · Cagliari (CAG)</p></div>
+   <div class="card"><h4>In traghetto</h4><p>Porto Torres · Olbia · Cagliari</p><div class="btns"><a class="btn" href="https://responsive.traghettiper.it/?marea=S&affiliate=TP1888&portal=1067&locale=it">Prenota con lo sconto ClickSardegna</a></div></div>
+   <div class="card"><h4>Noleggio auto</h4><p>Tariffa scontata riservata agli ospiti ClickSardegna.</p><div class="btns"><a class="btn" href="https://www.noleggiare.it/it/click-sardegna-10/">Prenota con lo sconto ClickSardegna</a></div></div>
+  </div>`,
+ park:`<h2>Parcheggio</h2>
+  <div class="cards">
+   <div class="card"><h4>In città</h4><p><b>Strisce blu</b>: a pagamento · <b>gialle</b>: solo residenti · <b>bianche</b>: gratuite, salvo cartello «Residenti».</p><div class="btns"><a class="btn" href="https://www.easypark.com/en-it/download">Scarica EasyPark</a></div></div>
+   <div class="card"><h4>Nelle ville</h4><p>Si parcheggia sempre all'interno della proprietà.</p></div>
+  </div>`,
+ wifi:`<h2>Wi-Fi</h2>
+  <p class="lead">Nome della rete e password ve li dà il referente al check-in, oppure li trovate sul retro del modem (QR code da inquadrare).</p>
+  <div class="warn"><b>Internet non funziona?</b> Controllate che i cavi siano collegati, spegnete il modem, aspettate 30 secondi e riaccendetelo.</div>`,
+ regole:`<h2>Regole della casa</h2>
+  <p class="lead">Trattate la casa come fosse vostra, anche meglio. Grazie!</p>
+  <ul class="list">
+   <li><b>Solo gli ospiti della prenotazione.</b> Ospiti in più non sono ammessi. Se eccezionalmente autorizzati, pagano una tariffa extra al giorno, più la tassa di soggiorno e il costo dei servizi.</li>
+   <li>Vietato fumare in casa. Animali solo se concordati.</li>
+   <li>Silenzio dalle 23:00 alle 8:00: rispettate i vicini.</li>
+   <li>Niente costumi bagnati, creme solari o sabbia su divani e letti. Togliete la sabbia dalle scarpe prima di entrare.</li>
+   <li>Non si pulisce il pesce in casa e non si portano i mobili all'esterno.</li>
+   <li><b>Niente feste o eventi</b>, anche con poche persone in più.</li>
+   <li><b>Barbecue solo con la carbonella</b>, dove c'è il barbecue. Vietato accendere fuochi all'aperto e buttare mozziconi nel verde: in estate valgono le regole antincendio della Regione.</li>
+   <li>L'acqua in Sardegna è preziosa: non sprecatela, non lavate auto o barche e non riempite piscine gonfiabili.</li>
+   <li>Aria condizionata: spegnetela quando uscite e tenete chiuse porte e finestre mentre è accesa.</li>
+   <li>Piscina: usatela con attenzione, sotto la vostra responsabilità. I bambini sempre con un adulto, niente vetro vicino all'acqua.</li>
+   <li><b>Gli asciugamani del bagno restano in casa.</b> Per la spiaggia portate i vostri teli mare, oppure noleggiateli da noi: <b>10 € a persona a settimana</b>.</li>
+   <li>Nel WC solo carta igienica: molte ville hanno la fossa settica.</li>
+   <li>Quando uscite chiudete porte e finestre.</li>
+   <li>Se si rompe qualcosa, avvisateci subito. I danni dovuti a incuria si trattengono dal deposito cauzionale.</li>
+   <li>Rispettate l'orario del check-out: dopo di voi arrivano le pulizie e i nuovi ospiti.</li>
+   <li>Chiavi perse: <b>80 €</b> · chiavi chiuse dentro casa: <b>150 €</b>.</li>
+  </ul>`,
+ ins:`<h2>Proteggete la vostra vacanza</h2>
+  <p class="lead">Un imprevisto prima della partenza? Con <b>BookingCare</b> recuperate il costo del soggiorno anche se la tariffa non è rimborsabile, nei limiti delle condizioni di polizza.</p>
+  <div class="clock">⏱ Si attiva solo entro 48 ore dalla prenotazione</div>
+  <div class="cards">
+   <div class="card"><h4>Storno</h4><b>4,8%</b><p>del soggiorno. Cancellazione, interruzione, arrivo in ritardo, partenza anticipata.</p></div>
+   <div class="card"><h4>Travel</h4><b>5,65%</b><p>soggiorno + volo, treno o traghetto.</p></div>
+   <div class="card"><h4>Outdoor</h4><b>3 € al giorno</b><p>a persona: spese mediche da infortunio, bagaglio e attrezzatura sportiva.</p></div>
+  </div>
+  <p class="lead">Copre ad esempio malattia o infortunio (anche di un familiare convivente), revoca delle ferie, lutti, calamità naturali, furto dell'auto prima della partenza.</p>
+  <div class="btns"><a class="btn" href="https://www.bookingcare.travel/it/">Attiva BookingCare in 2 minuti</a></div>
+  <small>Servizio facoltativo di BookingCare (Assiglobal S.r.l.). Franchigie e limiti nelle condizioni di polizza sul sito.</small>`,
+ rif_aho:`<h2>Raccolta differenziata</h2>
+  <p class="lead">Ad Alghero la raccolta è <b>porta a porta ovunque, anche in campagna</b>. In casa trovate i mastelli colorati: separate i rifiuti e mettete il mastello giusto <b>fuori dal cancello</b>, nel giorno e nell'orario indicati.</p>
+  <div class="week">
+   <div class="day"><b>Lun</b><span class="chip u">Umido</span><span class="chip n">Pannolini</span></div>
+   <div class="day"><b>Mar</b><span class="chip c">Carta</span><span class="chip n">Pannolini</span></div>
+   <div class="day"><b>Mer</b><span class="chip u">Umido</span><span class="chip v">Vetro</span></div>
+   <div class="day"><b>Gio</b><span class="chip s">Secco</span><span class="chip n">Pannolini</span></div>
+   <div class="day"><b>Ven</b><span class="chip p">Plastica e lattine</span></div>
+   <div class="day"><b>Sab</b><span class="chip u">Umido</span><span class="chip n">Pannolini</span></div>
+   <div class="day"><b>Dom</b></div>
+  </div>
+  <h3>Quando mettere fuori il mastello</h3>
+  <div class="times">
+   <div>Città e Fertilia<b>20:00 – 4:00</b>la sera prima della raccolta</div>
+   <div>Ville in campagna e borgate<b>entro le 8:30</b>il giorno della raccolta</div>
+   <div>Centro storico<b>6:00 – 9:00</b>il giorno della raccolta</div>
+  </div>
+  <ul class="list">
+   <li>Dopo la raccolta riportate il mastello dentro il cancello. Il Comune multa chi espone fuori orario.</li>
+   <li>L'umido va in sacchetti compostabili ben chiusi. Carta e vetro sfusi, senza sacchetti di plastica.</li>
+   <li>Niente sacchi neri e niente rifiuti lasciati a terra.</li>
+  </ul>
+  <div class="warn"><b>Il giorno della partenza la casa va lasciata senza rifiuti.</b> L’ultimo giorno, i rifiuti rimasti che non si possono esporre per la raccolta dovranno essere portati in uno di questi punti:
+   <div class="eco"><b>Isola ecologica di Galboneddu<em>consigliata</em></b><span>Via delle Fornaie 24, dentro l’ecocentro. Accetta tutti i rifiuti di casa: secco, umido, plastica, carta e vetro. Lun–ven 7–16:30 · sab e dom 7–18</span><a class="btn ghost" href="${map('Isola ecologica Galboneddu Via delle Fornaie 24 Alghero')}">Mappa</a></div><div class="eco"><b>Ecocentro Ungias-Galantè</b><span>Solo plastica e lattine, carta, vetro (non umido e secco). Lun–sab 8–18, in estate 8–20</span><a class="btn ghost" href="${map('Ecocentro Ungias Galantè Alghero')}">Mappa</a></div><div class="eco"><b>Ecocentro Santa Maria La Palma</b><span>Solo plastica e lattine, carta, vetro (non umido e secco). Orari diversi ogni giorno, domenica chiuso</span><a class="btn ghost" href="${map('Ecocentro Santa Maria La Palma Alghero')}">Mappa</a></div>
+   <p class="small">Chiusi nei giorni di festa nazionale. Gli orari possono cambiare: <a href="https://www.differenziamoalghero.it/centri-di-raccolta">orari aggiornati del Comune</a>.</p></div>
+  <div class="btns"><a class="btn" href="https://www.differenziamoalghero.it/calendario">Calendario ufficiale del Comune</a></div>`,
+ rif_nord:`<h2>Raccolta differenziata</h2>
+  <p class="lead">Ogni Comune ha il suo calendario. Al check-in Antonietta vi spiega giorni, orari e dove si trovano i contenitori.</p>
+  <div class="warn"><b>Il giorno della partenza la casa va lasciata senza rifiuti.</b> Separateli bene durante il soggiorno: umido, plastica, carta, vetro e secco.</div>`,
+ checkout:`<h2>Check-out</h2>
+  <div class="big"><strong>10:00</strong><span>volete partire più tardi? Chiedetecelo e vi diciamo se è possibile</span></div>
+  <h3>Prima di partire</h3>
+  <ul class="list">
+   <li>Lavate i piatti e riponeteli <b>in lavastoviglie</b>.</li>
+   <li>Svuotate il frigo.</li>
+   <li>La casa va lasciata <b>senza rifiuti</b> (vedi Rifiuti).</li>
+   <li>La biancheria usata potete lasciarla sopra il letto.</li>
+   <li>Mi raccomando: spegnete luci e aria condizionata.</li>
+   <li>Chiudete porte e finestre.</li>
+   <li>Lasciate le chiavi al nostro rappresentante, come indicato al check-in.</li>
+  </ul>`,
+ zone:{aho:'Alghero',pc:'Porto Cervo',pr:'Porto Rotondo',st:'Stintino',si:'Siniscola',or:'Orosei',ma:'Marritza',cp:'Costa Paradiso'},
+ beaches:'Spiagge',todo:'Cosa fare',eat:'Ristoranti',moveT:'Muoversi in zona',bikeT:'Bici in città',bikeP:'Con l’app RideMovi noleggiate una bici e la lasciate dove volete.',bikeB:'Scarica RideMovi',delT:'Cibo a domicilio',delP:'Con Deliveroo vi portano a casa la cena dai ristoranti della zona.',delB:'Apri Deliveroo',bars:'Bar e beach club',shop:'Spesa',
+ sosTitle:'Emergenze',sosLabels:['Emergenze','Polizia','Vigili del fuoco','Ambulanza'],local:'Indirizzi utili',
+ contTitle:'Contatti',contLead:'Siamo qui per aiutarvi. Scriveteci su WhatsApp per qualsiasi cosa.',ref:'Il vostro referente locale',boss:'Titolare',
+ draft:'Bozza da completare con Antonietta',
+ draft2:'Bozza da verificare con il referente locale',
+ noRef:'Il nome e il numero del vostro referente locale vi arrivano per email prima dell’arrivo.',
+ askRef:'Chiedete al vostro referente locale: conosce i posti migliori della zona.',
+ shopRef:'Il vostro referente vi indica al check-in il supermercato più vicino alla casa.',
+ rifT:'Raccolta differenziata',whenT:'Quando mettere fuori i mastelli',
+ rifLead:'Anche qui la raccolta è porta a porta. In casa trovate i mastelli colorati: separate i rifiuti e metteteli fuori casa nei giorni indicati. Il calendario esatto della vostra via ve lo conferma il referente al check-in.',
+ rifCommon:['Umido in sacchetti compostabili, carta e vetro senza sacchetti di plastica.','Niente sacchi neri: il secco va nel suo mastello o in sacchetti trasparenti.','Dopo la raccolta riportate il mastello dentro la proprietà.'],
+ rifDep:'<b>Il giorno della partenza la casa va lasciata senza rifiuti.</b> L’ultimo giorno, i rifiuti rimasti che non si possono esporre per la raccolta dovranno essere portati all’ecocentro:',
+ rifOff:'Calendario ufficiale del Comune',
+ fnote:'Grazie per averci scelto. Se vi siete trovati bene, una recensione ci aiuta tantissimo!'
+},
+en:{
+ h1:'Welcome to Sardinia',hsub:'Everything you need for your holiday, on one page.',zlabel:'Your area',
+ menu:{checkin:'Check-in',arrivo:'Getting here',park:'Parking',wifi:'Wi-Fi',regole:'House rules',rifiuti:'Waste',checkout:'Check-out',spiagge:'Beaches & trips',mangiare:'Food & drinks',spesa:'Groceries',sos:'Emergency',contatti:'Contacts'},
+ maps:'Map',call:'Call',open:'Open',
+ checkin:`<h2>Check-in</h2>
+  <div class="big"><strong>4 pm</strong><span>check-in is free from 4 pm to 9 pm</span></div>
+  <p class="lead">Your local host welcomes you in person. If you are running late, please let them know on WhatsApp.</p>
+  <div class="steps"><div><b>4–9 pm</b><small>free</small></div><div><b>€25</b><small>9–10 pm</small></div><div><b>€50</b><small>10 pm–midnight</small></div><div><b>€80</b><small>after midnight</small></div></div>
+  <ul class="list">
+   <li><b>Early check-in:</b> only possible if the house is free the night before. Otherwise the time stays as stated in your booking.</li>
+   <li><b>ID:</b> we need an ID document for every guest, as required by Italian law.</li>
+   <li><b>Tourist tax and security deposit</b> are always paid <b>in cash on arrival</b>. The amounts are shown on the website where you booked.</li>
+  </ul>`,
+ arrivo:`<h2>Getting here</h2>
+  <div class="cards">
+   <div class="card"><h4>By plane</h4><p>Alghero (AHO) · Olbia (OLB) · Cagliari (CAG)</p></div>
+   <div class="card"><h4>By ferry</h4><p>Porto Torres · Olbia · Cagliari</p><div class="btns"><a class="btn" href="https://responsive.traghettiper.it/?marea=S&affiliate=TP1888&portal=1067&locale=en">Book with the ClickSardegna discount</a></div></div>
+   <div class="card"><h4>Car hire</h4><p>A discounted rate for ClickSardegna guests.</p><div class="btns"><a class="btn" href="https://www.noleggiare.it/it/click-sardegna-10/">Book with the ClickSardegna discount</a></div></div>
+  </div>`,
+ park:`<h2>Parking</h2>
+  <div class="cards">
+   <div class="card"><h4>In town</h4><p><b>Blue lines</b>: paid · <b>yellow</b>: residents only · <b>white</b>: free, unless a «Residenti» sign says otherwise.</p><div class="btns"><a class="btn" href="https://www.easypark.com/en-it/download">Download EasyPark</a></div></div>
+   <div class="card"><h4>At the villas</h4><p>Parking is always inside the property.</p></div>
+  </div>`,
+ wifi:`<h2>Wi-Fi</h2>
+  <p class="lead">Your host gives you the network name and password at check-in, or you will find them on the back of the router (scan the QR code).</p>
+  <div class="warn"><b>No internet?</b> Check the cables, switch the router off, wait 30 seconds and switch it on again.</div>`,
+ regole:`<h2>House rules</h2>
+  <p class="lead">Please treat the house as your own, even better. Thank you!</p>
+  <ul class="list">
+   <li><b>Only the guests in the booking.</b> Extra guests are not accepted. If exceptionally allowed, they pay an extra daily rate plus tourist tax and service costs.</li>
+   <li>No smoking inside. Pets only if agreed in advance.</li>
+   <li>Quiet hours from 11 pm to 8 am: please respect the neighbours.</li>
+   <li>No wet swimwear, sun cream or sand on sofas and beds. Please remove sand from your shoes before coming in.</li>
+   <li>No cleaning fish indoors, and please do not move furniture outside.</li>
+   <li><b>No parties or events</b>, not even with just a few extra people.</li>
+   <li><b>Barbecue with charcoal only</b>, where a barbecue is provided. No open fires and no cigarette ends in the vegetation: regional fire rules apply in summer.</li>
+   <li>Water is precious in Sardinia: please don't waste it, don't wash cars or boats and don't fill inflatable pools.</li>
+   <li>Air conditioning: switch it off when you go out and keep doors and windows closed while it is on.</li>
+   <li>Pool: use it with care and at your own risk. Children always with an adult, no glass near the water.</li>
+   <li><b>Bath towels stay in the house.</b> For the beach bring your own towels, or hire them from us: <b>€10 per person per week</b>.</li>
+   <li>Only toilet paper in the toilet: many villas have a septic tank.</li>
+   <li>Close doors and windows when you go out.</li>
+   <li>If something breaks, please tell us straight away. Damage caused by carelessness is deducted from the security deposit.</li>
+   <li>Please respect the check-out time: cleaners and new guests arrive after you.</li>
+   <li>Lost keys: <b>€80</b> · keys locked inside: <b>€150</b>.</li>
+  </ul>`,
+ ins:`<h2>Protect your holiday</h2>
+  <p class="lead">Something unexpected before you leave? With <b>BookingCare</b> you get back the cost of your stay even on a non-refundable rate, within the policy terms.</p>
+  <div class="clock">⏱ Can only be activated within 48 hours of booking</div>
+  <div class="cards">
+   <div class="card"><h4>Cancellation</h4><b>4.8%</b><p>of the stay. Cancellation, interrupted stay, late arrival, early departure.</p></div>
+   <div class="card"><h4>Travel</h4><b>5.65%</b><p>stay + flight, train or ferry.</p></div>
+   <div class="card"><h4>Outdoor</h4><b>€3 a day</b><p>per person: medical costs after an accident, luggage and sports gear.</p></div>
+  </div>
+  <p class="lead">Covers for example illness or injury (also of a family member living with you), cancelled leave, bereavement, natural disasters, car theft before departure.</p>
+  <div class="btns"><a class="btn" href="https://www.bookingcare.travel/en/">Activate BookingCare in 2 minutes</a></div>
+  <small>Optional service by BookingCare (Assiglobal S.r.l.). Excess and limits in the policy terms on their website.</small>`,
+ rif_aho:`<h2>Waste &amp; recycling</h2>
+  <p class="lead">In Alghero waste is collected <b>door to door everywhere, countryside included</b>. You will find coloured bins in the house: sort your rubbish and put the right bin <b>outside the gate</b> on the day and at the time shown.</p>
+  <div class="week">
+   <div class="day"><b>Mon</b><span class="chip u">Organic</span><span class="chip n">Nappies</span></div>
+   <div class="day"><b>Tue</b><span class="chip c">Paper</span><span class="chip n">Nappies</span></div>
+   <div class="day"><b>Wed</b><span class="chip u">Organic</span><span class="chip v">Glass</span></div>
+   <div class="day"><b>Thu</b><span class="chip s">General waste</span><span class="chip n">Nappies</span></div>
+   <div class="day"><b>Fri</b><span class="chip p">Plastic &amp; cans</span></div>
+   <div class="day"><b>Sat</b><span class="chip u">Organic</span><span class="chip n">Nappies</span></div>
+   <div class="day"><b>Sun</b></div>
+  </div>
+  <h3>When to put the bin out</h3>
+  <div class="times">
+   <div>Town and Fertilia<b>8 pm – 4 am</b>the evening before collection</div>
+   <div>Countryside villas and villages<b>by 8:30 am</b>on collection day</div>
+   <div>Old town<b>6 – 9 am</b>on collection day</div>
+  </div>
+  <ul class="list">
+   <li>After collection, bring the bin back inside the gate. The town fines bins left out at the wrong time.</li>
+   <li>Organic waste goes in closed compostable bags. Paper and glass go in loose, without plastic bags.</li>
+   <li>No black bags and nothing left on the ground.</li>
+  </ul>
+  <div class="warn"><b>On departure day the house must be left with no rubbish.</b> On your last day, any rubbish left that cannot be put out for collection must be taken to one of these points:
+   <div class="eco"><b>Galboneddu waste island<em>recommended</em></b><span>Via delle Fornaie 24, inside the recycling centre. Takes all household waste: general, organic, plastic, paper and glass. Mon–Fri 7am–4:30pm · Sat and Sun 7am–6pm</span><a class="btn ghost" href="${map('Isola ecologica Galboneddu Via delle Fornaie 24 Alghero')}">Map</a></div><div class="eco"><b>Ungias-Galantè recycling centre</b><span>Plastic and cans, paper, glass only (no organic or general waste). Mon–Sat 8am–6pm, summer 8am–8pm</span><a class="btn ghost" href="${map('Ecocentro Ungias Galantè Alghero')}">Map</a></div><div class="eco"><b>Santa Maria La Palma recycling centre</b><span>Plastic and cans, paper, glass only (no organic or general waste). Hours vary by day, closed Sunday</span><a class="btn ghost" href="${map('Ecocentro Santa Maria La Palma Alghero')}">Map</a></div>
+   <p class="small">Closed on national holidays. Hours may change: <a href="https://www.differenziamoalghero.it/centri-di-raccolta">the town’s current hours</a>.</p></div>
+  <div class="btns"><a class="btn" href="https://www.differenziamoalghero.it/calendario">Official town calendar</a></div>`,
+ rif_nord:`<h2>Waste &amp; recycling</h2>
+  <p class="lead">Each town has its own calendar. At check-in Antonietta will explain days, times and where the bins are.</p>
+  <div class="warn"><b>On departure day the house must be left with no rubbish.</b> Please sort it during your stay: organic, plastic, paper, glass and general waste.</div>`,
+ checkout:`<h2>Check-out</h2>
+  <div class="big"><strong>10 am</strong><span>want to leave later? Ask us and we will tell you if it is possible</span></div>
+  <h3>Before you leave</h3>
+  <ul class="list">
+   <li>Wash the dishes and put them <b>in the dishwasher</b>.</li>
+   <li>Empty the fridge.</li>
+   <li>Leave the house <b>with no rubbish</b> (see Waste).</li>
+   <li>You can leave used linen on the bed.</li>
+   <li>Please switch off lights and air conditioning.</li>
+   <li>Close doors and windows.</li>
+   <li>Hand the keys to our representative, as agreed at check-in.</li>
+  </ul>`,
+ zone:{aho:'Alghero',pc:'Porto Cervo',pr:'Porto Rotondo',st:'Stintino',si:'Siniscola',or:'Orosei',ma:'Marritza',cp:'Costa Paradiso'},
+ beaches:'Beaches',todo:'Things to do',eat:'Restaurants',moveT:'Getting around',bikeT:'Bikes in town',bikeP:'With the RideMovi app you can hire a bike and leave it wherever you like.',bikeB:'Get RideMovi',delT:'Food delivery',delP:'Deliveroo brings dinner from local restaurants to your door.',delB:'Open Deliveroo',bars:'Bars & beach clubs',shop:'Groceries',
+ sosTitle:'Emergency',sosLabels:['Emergency','Police','Fire brigade','Ambulance'],local:'Useful addresses',
+ contTitle:'Contacts',contLead:'We are here to help. Message us on WhatsApp for anything at all.',ref:'Your local host',boss:'Owner',
+ draft:'Draft, to be completed with Antonietta',
+ draft2:'Draft, to be checked with the local host',
+ noRef:'The name and number of your local host will be sent to you by email before arrival.',
+ askRef:'Ask your local host: they know the best places in the area.',
+ shopRef:'At check-in your host will show you the nearest supermarket.',
+ rifT:'Waste &amp; recycling',whenT:'When to put the bins out',
+ rifLead:'Waste is collected door to door here too. You will find coloured bins in the house: sort your rubbish and put the bins outside on the days shown. Your host will confirm the exact calendar for your street at check-in.',
+ rifCommon:['Organic waste in compostable bags, paper and glass without plastic bags.','No black bags: general waste goes in its own bin or in clear bags.','After collection, bring the bin back inside the property.'],
+ rifDep:'<b>On departure day the house must be left with no rubbish.</b> On your last day, any rubbish left that cannot be put out for collection must be taken to the recycling centre:',
+ rifOff:'Official town calendar',
+ fnote:'Thank you for choosing us. If you enjoyed your stay, a review helps us enormously!'
+}};
+T.de={
+ h1:'Willkommen auf Sardinien',hsub:'Alles für Ihren Urlaub auf einer Seite.',zlabel:'Ihre Gegend',
+ menu:{checkin:'Check-in',arrivo:'Anreise',park:'Parken',wifi:'WLAN',regole:'Hausregeln',rifiuti:'Müll',checkout:'Check-out',spiagge:'Strände & Ausflüge',mangiare:'Essen & Trinken',spesa:'Einkaufen',sos:'Notfall',contatti:'Kontakt'},
+ maps:'Karte',call:'Anrufen',open:'Öffnen',
+ checkin:`<h2>Check-in</h2>
+  <div class="big"><strong>16 Uhr</strong><span>der Check-in ist von 16 bis 21 Uhr kostenlos</span></div>
+  <p class="lead">Ihr Ansprechpartner vor Ort empfängt Sie persönlich. Wenn Sie sich verspäten, sagen Sie bitte per WhatsApp Bescheid.</p>
+  <div class="steps"><div><b>16–21 Uhr</b><small>kostenlos</small></div><div><b>25 €</b><small>21–22 Uhr</small></div><div><b>50 €</b><small>22 Uhr–Mitternacht</small></div><div><b>80 €</b><small>nach Mitternacht</small></div></div>
+  <ul class="list">
+   <li><b>Früher Check-in:</b> nur möglich, wenn das Haus in der Nacht davor frei ist. Sonst gilt die Uhrzeit aus Ihrer Buchung.</li>
+   <li><b>Ausweis:</b> Nach italienischem Gesetz benötigen wir von jedem Gast ein Ausweisdokument.</li>
+   <li><b>Kurtaxe und Kaution</b> werden immer <b>bei Ankunft in bar</b> bezahlt. Die Beträge finden Sie auf der Website, auf der Sie gebucht haben.</li>
+  </ul>`,
+ arrivo:`<h2>Anreise</h2>
+  <div class="cards">
+   <div class="card"><h4>Mit dem Flugzeug</h4><p>Alghero (AHO) · Olbia (OLB) · Cagliari (CAG)</p></div>
+   <div class="card"><h4>Mit der Fähre</h4><p>Porto Torres · Olbia · Cagliari</p><div class="btns"><a class="btn" href="https://responsive.traghettiper.it/?marea=S&affiliate=TP1888&portal=1067&locale=en">Mit dem ClickSardegna-Rabatt buchen</a></div></div>
+   <div class="card"><h4>Mietwagen</h4><p>Ein Sonderpreis für Gäste von ClickSardegna.</p><div class="btns"><a class="btn" href="https://www.noleggiare.it/it/click-sardegna-10/">Mit dem ClickSardegna-Rabatt buchen</a></div></div>
+  </div>`,
+ park:`<h2>Parken</h2>
+  <div class="cards">
+   <div class="card"><h4>In der Stadt</h4><p><b>Blaue Linien</b>: gebührenpflichtig · <b>gelbe</b>: nur für Anwohner · <b>weiße</b>: kostenlos, außer ein Schild «Residenti» (Anwohner) sagt etwas anderes.</p><div class="btns"><a class="btn" href="https://www.easypark.com/en-it/download">EasyPark herunterladen</a></div></div>
+   <div class="card"><h4>Bei den Villen</h4><p>Geparkt wird immer auf dem Grundstück.</p></div>
+  </div>`,
+ wifi:`<h2>WLAN</h2>
+  <p class="lead">Netzwerkname und Passwort bekommen Sie beim Check-in von Ihrem Gastgeber, oder Sie finden sie auf der Rückseite des Routers (QR-Code scannen).</p>
+  <div class="warn"><b>Kein Internet?</b> Prüfen Sie die Kabel, schalten Sie den Router aus, warten Sie 30 Sekunden und schalten Sie ihn wieder ein.</div>`,
+ regole:`<h2>Hausregeln</h2>
+  <p class="lead">Bitte behandeln Sie das Haus wie Ihr eigenes, oder sogar noch besser. Vielen Dank!</p>
+  <ul class="list">
+   <li><b>Nur die gebuchten Gäste.</b> Zusätzliche Gäste sind nicht erlaubt. Werden sie ausnahmsweise zugelassen, zahlen sie einen zusätzlichen Tagespreis plus Kurtaxe und Servicekosten.</li>
+   <li>Im Haus wird nicht geraucht. Haustiere nur nach vorheriger Absprache.</li>
+   <li>Ruhezeit von 23 bis 8 Uhr: Bitte nehmen Sie Rücksicht auf die Nachbarn.</li>
+   <li>Keine nassen Badesachen, keine Sonnencreme und kein Sand auf Sofas und Betten. Bitte klopfen Sie den Sand von den Schuhen, bevor Sie hereinkommen.</li>
+   <li>Bitte keinen Fisch im Haus putzen und keine Möbel nach draußen stellen.</li>
+   <li><b>Keine Partys oder Feiern</b>, auch nicht mit nur wenigen zusätzlichen Personen.</li>
+   <li><b>Grillen nur mit Holzkohle</b>, wo ein Grill vorhanden ist. Kein offenes Feuer und keine Zigarettenstummel in der Natur: Im Sommer gelten die regionalen Brandschutzvorschriften.</li>
+   <li>Wasser ist auf Sardinien kostbar: Bitte verschwenden Sie es nicht, waschen Sie keine Autos oder Boote und füllen Sie keine aufblasbaren Pools.</li>
+   <li>Klimaanlage: Schalten Sie sie aus, wenn Sie das Haus verlassen, und halten Sie Türen und Fenster geschlossen, solange sie läuft.</li>
+   <li>Pool: bitte mit Vorsicht und auf eigene Gefahr benutzen. Kinder immer nur mit einem Erwachsenen, kein Glas in der Nähe des Wassers.</li>
+   <li><b>Die Badetücher bleiben im Haus.</b> Für den Strand bringen Sie bitte eigene Handtücher mit oder mieten sie bei uns: <b>10 € pro Person und Woche</b>.</li>
+   <li>Nur Toilettenpapier in die Toilette: Viele Villen haben eine Klärgrube.</li>
+   <li>Schließen Sie Türen und Fenster, wenn Sie weggehen.</li>
+   <li>Wenn etwas kaputtgeht, sagen Sie uns bitte sofort Bescheid. Schäden durch Unachtsamkeit werden von der Kaution abgezogen.</li>
+   <li>Bitte halten Sie die Check-out-Zeit ein: Nach Ihnen kommen das Reinigungsteam und neue Gäste.</li>
+   <li>Verlorene Schlüssel: <b>80 €</b> · Schlüssel drinnen eingeschlossen: <b>150 €</b>.</li>
+  </ul>`,
+ ins:`<h2>Schützen Sie Ihren Urlaub</h2>
+  <p class="lead">Etwas Unerwartetes vor der Abreise? Mit <b>BookingCare</b> bekommen Sie die Kosten Ihres Aufenthalts zurück, auch bei einem nicht erstattbaren Tarif, im Rahmen der Versicherungsbedingungen.</p>
+  <div class="clock">⏱ Nur innerhalb von 48 Stunden nach der Buchung abschließbar</div>
+  <div class="cards">
+   <div class="card"><h4>Stornierung</h4><b>4,8 %</b><p>des Aufenthalts. Stornierung, Abbruch des Aufenthalts, verspätete Ankunft, vorzeitige Abreise.</p></div>
+   <div class="card"><h4>Reise</h4><b>5,65 %</b><p>Aufenthalt + Flug, Zug oder Fähre.</p></div>
+   <div class="card"><h4>Outdoor</h4><b>3 € pro Tag</b><p>pro Person: Arztkosten nach einem Unfall, Gepäck und Sportausrüstung.</p></div>
+  </div>
+  <p class="lead">Deckt zum Beispiel Krankheit oder Verletzung (auch eines Familienmitglieds, das mit Ihnen zusammenlebt), gestrichenen Urlaub, Todesfall, Naturkatastrophen, Autodiebstahl vor der Abreise.</p>
+  <div class="btns"><a class="btn" href="https://www.bookingcare.travel/en/">BookingCare in 2 Minuten abschließen</a></div>
+  <small>Optionaler Service von BookingCare (Assiglobal S.r.l.). Selbstbeteiligung und Grenzen stehen in den Versicherungsbedingungen auf deren Website.</small>`,
+ rif_aho:`<h2>Müll &amp; Mülltrennung</h2>
+  <p class="lead">In Alghero wird der Müll <b>überall direkt am Haus abgeholt, auch auf dem Land</b>. Im Haus finden Sie farbige Tonnen: Trennen Sie Ihren Müll und stellen Sie die richtige Tonne am angegebenen Tag und zur angegebenen Zeit <b>vor das Tor</b>.</p>
+  <div class="week">
+   <div class="day"><b>Mo</b><span class="chip u">Bio</span><span class="chip n">Windeln</span></div>
+   <div class="day"><b>Di</b><span class="chip c">Papier</span><span class="chip n">Windeln</span></div>
+   <div class="day"><b>Mi</b><span class="chip u">Bio</span><span class="chip v">Glas</span></div>
+   <div class="day"><b>Do</b><span class="chip s">Restmüll</span><span class="chip n">Windeln</span></div>
+   <div class="day"><b>Fr</b><span class="chip p">Plastik &amp; Dosen</span></div>
+   <div class="day"><b>Sa</b><span class="chip u">Bio</span><span class="chip n">Windeln</span></div>
+   <div class="day"><b>So</b></div>
+  </div>
+  <h3>Wann die Tonne rausgestellt wird</h3>
+  <div class="times">
+   <div>Stadt und Fertilia<b>20 – 4 Uhr</b>am Abend vor der Abholung</div>
+   <div>Villen auf dem Land und Dörfer<b>bis 8:30 Uhr</b>am Abholtag</div>
+   <div>Altstadt<b>6 – 9 Uhr</b>am Abholtag</div>
+  </div>
+  <ul class="list">
+   <li>Holen Sie die Tonne nach der Abholung wieder hinter das Tor. Die Stadt verhängt Bußgelder für Tonnen, die zur falschen Zeit draußen stehen.</li>
+   <li>Biomüll kommt in geschlossene kompostierbare Beutel. Papier und Glas lose einwerfen, ohne Plastiktüten.</li>
+   <li>Keine schwarzen Säcke und nichts auf dem Boden abstellen.</li>
+  </ul>
+  <div class="warn"><b>Am Abreisetag muss das Haus ohne Müll hinterlassen werden.</b> Müll, der am letzten Tag nicht mehr zur Abholung rausgestellt werden kann, bringen Sie bitte zu einer dieser Stellen:
+   <div class="eco"><b>Wertstoffinsel Galboneddu<em>empfohlen</em></b><span>Via delle Fornaie 24, im Wertstoffhof. Nimmt allen Haushaltsmüll an: Restmüll, Bio, Plastik, Papier und Glas. Mo–Fr 7–16:30 Uhr · Sa und So 7–18 Uhr</span><a class="btn ghost" href="${map('Isola ecologica Galboneddu Via delle Fornaie 24 Alghero')}">Karte</a></div><div class="eco"><b>Wertstoffhof Ungias-Galantè</b><span>Nur Plastik und Dosen, Papier, Glas (kein Bio- oder Restmüll). Mo–Sa 8–18 Uhr, im Sommer 8–20 Uhr</span><a class="btn ghost" href="${map('Ecocentro Ungias Galantè Alghero')}">Karte</a></div><div class="eco"><b>Wertstoffhof Santa Maria La Palma</b><span>Nur Plastik und Dosen, Papier, Glas (kein Bio- oder Restmüll). Öffnungszeiten je nach Tag unterschiedlich, sonntags geschlossen</span><a class="btn ghost" href="${map('Ecocentro Santa Maria La Palma Alghero')}">Karte</a></div>
+   <p class="small">An gesetzlichen Feiertagen geschlossen. Die Zeiten können sich ändern: <a href="https://www.differenziamoalghero.it/centri-di-raccolta">aktuelle Öffnungszeiten der Stadt</a>.</p></div>
+  <div class="btns"><a class="btn" href="https://www.differenziamoalghero.it/calendario">Offizieller Abfuhrkalender der Stadt</a></div>`,
+ rif_nord:`<h2>Müll &amp; Mülltrennung</h2>
+  <p class="lead">Jede Gemeinde hat ihren eigenen Kalender. Beim Check-in erklärt Ihnen Antonietta die Tage, die Zeiten und wo die Tonnen stehen.</p>
+  <div class="warn"><b>Am Abreisetag muss das Haus ohne Müll hinterlassen werden.</b> Bitte trennen Sie den Müll während Ihres Aufenthalts: Bio, Plastik, Papier, Glas und Restmüll.</div>`,
+ checkout:`<h2>Check-out</h2>
+  <div class="big"><strong>10 Uhr</strong><span>möchten Sie später abreisen? Fragen Sie uns, wir sagen Ihnen, ob es möglich ist</span></div>
+  <h3>Bevor Sie abreisen</h3>
+  <ul class="list">
+   <li>Spülen Sie das Geschirr und stellen Sie es <b>in die Spülmaschine</b>.</li>
+   <li>Leeren Sie den Kühlschrank.</li>
+   <li>Hinterlassen Sie das Haus <b>ohne Müll</b> (siehe Müll).</li>
+   <li>Die benutzte Bettwäsche können Sie auf dem Bett lassen.</li>
+   <li>Bitte schalten Sie Licht und Klimaanlage aus.</li>
+   <li>Schließen Sie Türen und Fenster.</li>
+   <li>Geben Sie die Schlüssel wie beim Check-in vereinbart an unseren Ansprechpartner zurück.</li>
+  </ul>`,
+ zone:{aho:'Alghero',pc:'Porto Cervo',pr:'Porto Rotondo',st:'Stintino',si:'Siniscola',or:'Orosei',ma:'Marritza',cp:'Costa Paradiso'},
+ beaches:'Strände',todo:'Unternehmungen',eat:'Restaurants',moveT:'Unterwegs',bikeT:'Fahrräder in der Stadt',bikeP:'Mit der App RideMovi können Sie ein Fahrrad mieten und es abstellen, wo Sie möchten.',bikeB:'RideMovi holen',delT:'Essen nach Hause',delP:'Deliveroo bringt Ihnen das Abendessen von Restaurants vor Ort bis an die Tür.',delB:'Deliveroo öffnen',bars:'Bars & Beach Clubs',shop:'Einkaufen',
+ sosTitle:'Notfall',sosLabels:['Notruf','Polizei','Feuerwehr','Rettungsdienst'],local:'Nützliche Adressen',
+ contTitle:'Kontakt',contLead:'Wir helfen Ihnen gern. Schreiben Sie uns bei allen Fragen auf WhatsApp.',ref:'Ihr Ansprechpartner vor Ort',boss:'Inhaber',
+ draft:'Entwurf, wird mit Antonietta ergänzt',
+ draft2:'Entwurf, wird mit dem Ansprechpartner vor Ort geprüft',
+ noRef:'Name und Telefonnummer Ihres Ansprechpartners vor Ort erhalten Sie vor der Ankunft per E-Mail.',
+ askRef:'Fragen Sie Ihren Ansprechpartner vor Ort: Er kennt die besten Orte in der Gegend.',
+ shopRef:'Beim Check-in zeigt Ihnen Ihr Gastgeber den nächstgelegenen Supermarkt.',
+ rifT:'Müll &amp; Mülltrennung',whenT:'Wann die Tonnen rausgestellt werden',
+ rifLead:'Auch hier wird der Müll direkt am Haus abgeholt. Im Haus finden Sie farbige Tonnen: Trennen Sie Ihren Müll und stellen Sie die Tonnen an den angegebenen Tagen hinaus. Den genauen Kalender für Ihre Straße bestätigt Ihnen Ihr Gastgeber beim Check-in.',
+ rifCommon:['Biomüll in kompostierbaren Beuteln, Papier und Glas ohne Plastiktüten.','Keine schwarzen Säcke: Restmüll kommt in die eigene Tonne oder in durchsichtige Säcke.','Holen Sie die Tonne nach der Abholung wieder auf das Grundstück.'],
+ rifDep:'<b>Am Abreisetag muss das Haus ohne Müll hinterlassen werden.</b> Müll, der am letzten Tag nicht mehr zur Abholung rausgestellt werden kann, bringen Sie bitte zum Wertstoffhof:',
+ rifOff:'Offizieller Abfuhrkalender der Stadt',
+ fnote:'Danke, dass Sie sich für uns entschieden haben. Wenn Ihnen Ihr Aufenthalt gefallen hat, hilft uns eine Bewertung enorm!'
+};
+T.fr={
+ h1:'Bienvenue en Sardaigne',hsub:'Tout ce qu’il vous faut pour vos vacances, sur une seule page.',zlabel:'Votre secteur',
+ menu:{checkin:'Arrivée',arrivo:'Comment venir',park:'Stationnement',wifi:'Wi-Fi',regole:'Règlement',rifiuti:'Déchets',checkout:'Départ',spiagge:'Plages et excursions',mangiare:'Restaurants et bars',spesa:'Courses',sos:'Urgences',contatti:'Contacts'},
+ maps:'Carte',call:'Appeler',open:'Ouvrir',
+ checkin:`<h2>Arrivée</h2>
+  <div class="big"><strong>16h</strong><span>l’arrivée est gratuite de 16h à 21h</span></div>
+  <p class="lead">Votre hôte local vous accueille en personne. Si vous avez du retard, prévenez-le sur WhatsApp.</p>
+  <div class="steps"><div><b>16h–21h</b><small>gratuit</small></div><div><b>25 €</b><small>21h–22h</small></div><div><b>50 €</b><small>22h–minuit</small></div><div><b>80 €</b><small>après minuit</small></div></div>
+  <ul class="list">
+   <li><b>Arrivée anticipée :</b> possible uniquement si le logement est libre la nuit précédente. Sinon, l’heure reste celle indiquée dans votre réservation.</li>
+   <li><b>Pièce d’identité :</b> nous avons besoin d’une pièce d’identité pour chaque voyageur, comme l’exige la loi italienne.</li>
+   <li><b>La taxe de séjour et la caution</b> se paient toujours <b>en espèces à l’arrivée</b>. Les montants figurent sur le site où vous avez réservé.</li>
+  </ul>`,
+ arrivo:`<h2>Comment venir</h2>
+  <div class="cards">
+   <div class="card"><h4>En avion</h4><p>Alghero (AHO) · Olbia (OLB) · Cagliari (CAG)</p></div>
+   <div class="card"><h4>En ferry</h4><p>Porto Torres · Olbia · Cagliari</p><div class="btns"><a class="btn" href="https://responsive.traghettiper.it/?marea=S&affiliate=TP1888&portal=1067&locale=en">Réserver avec la réduction ClickSardegna</a></div></div>
+   <div class="card"><h4>Location de voiture</h4><p>Un tarif réduit pour les clients ClickSardegna.</p><div class="btns"><a class="btn" href="https://www.noleggiare.it/it/click-sardegna-10/">Réserver avec la réduction ClickSardegna</a></div></div>
+  </div>`,
+ park:`<h2>Stationnement</h2>
+  <div class="cards">
+   <div class="card"><h4>En ville</h4><p><b>Lignes bleues</b> : payant · <b>jaunes</b> : réservé aux résidents · <b>blanches</b> : gratuit, sauf si un panneau «Residenti» indique le contraire.</p><div class="btns"><a class="btn" href="https://www.easypark.com/en-it/download">Télécharger EasyPark</a></div></div>
+   <div class="card"><h4>Dans les villas</h4><p>Le stationnement se fait toujours à l’intérieur de la propriété.</p></div>
+  </div>`,
+ wifi:`<h2>Wi-Fi</h2>
+  <p class="lead">Votre hôte vous donne le nom du réseau et le mot de passe à l’arrivée ; vous les trouverez aussi au dos de la box (scannez le QR code).</p>
+  <div class="warn"><b>Pas d’internet ?</b> Vérifiez les câbles, éteignez la box, attendez 30 secondes et rallumez-la.</div>`,
+ regole:`<h2>Règlement intérieur</h2>
+  <p class="lead">Prenez soin de la maison comme de la vôtre, et même mieux. Merci !</p>
+  <ul class="list">
+   <li><b>Seuls les voyageurs inscrits dans la réservation.</b> Les personnes supplémentaires ne sont pas acceptées. Si c’est exceptionnellement autorisé, elles paient un supplément journalier, plus la taxe de séjour et les frais de service.</li>
+   <li>Interdiction de fumer à l’intérieur. Animaux uniquement s’ils ont été acceptés à l’avance.</li>
+   <li>Heures de silence de 23h à 8h : merci de respecter les voisins.</li>
+   <li>Pas de maillots mouillés, de crème solaire ni de sable sur les canapés et les lits. Merci d’enlever le sable de vos chaussures avant d’entrer.</li>
+   <li>Ne nettoyez pas de poisson à l’intérieur et ne sortez pas les meubles dehors.</li>
+   <li><b>Pas de fêtes ni d’événements</b>, même avec seulement quelques personnes en plus.</li>
+   <li><b>Barbecue uniquement au charbon de bois</b>, là où un barbecue est fourni. Pas de feux ouverts ni de mégots dans la végétation : en été, les règles régionales contre les incendies s’appliquent.</li>
+   <li>L’eau est précieuse en Sardaigne : ne la gaspillez pas, ne lavez ni voitures ni bateaux et ne remplissez pas de piscines gonflables.</li>
+   <li>Climatisation : éteignez-la quand vous sortez et gardez portes et fenêtres fermées quand elle est allumée.</li>
+   <li>Piscine : à utiliser avec prudence et sous votre propre responsabilité. Enfants toujours accompagnés d’un adulte, pas de verre près de l’eau.</li>
+   <li><b>Les serviettes de bain restent dans la maison.</b> Pour la plage, apportez vos propres serviettes ou louez-les chez nous : <b>10 € par personne et par semaine</b>.</li>
+   <li>Seulement du papier toilette dans les WC : beaucoup de villas ont une fosse septique.</li>
+   <li>Fermez portes et fenêtres quand vous sortez.</li>
+   <li>Si quelque chose se casse, prévenez-nous tout de suite. Les dégâts dus à la négligence sont déduits de la caution.</li>
+   <li>Merci de respecter l’heure de départ : l’équipe de ménage et les nouveaux voyageurs arrivent après vous.</li>
+   <li>Clés perdues : <b>80 €</b> · clés oubliées à l’intérieur : <b>150 €</b>.</li>
+  </ul>`,
+ ins:`<h2>Protégez vos vacances</h2>
+  <p class="lead">Un imprévu avant le départ ? Avec <b>BookingCare</b>, vous récupérez le coût de votre séjour, même avec un tarif non remboursable, selon les conditions de la police.</p>
+  <div class="clock">⏱ À activer uniquement dans les 48 heures suivant la réservation</div>
+  <div class="cards">
+   <div class="card"><h4>Annulation</h4><b>4,8 %</b><p>du séjour. Annulation, séjour interrompu, arrivée tardive, départ anticipé.</p></div>
+   <div class="card"><h4>Voyage</h4><b>5,65 %</b><p>séjour + avion, train ou ferry.</p></div>
+   <div class="card"><h4>Plein air</h4><b>3 € par jour</b><p>par personne : frais médicaux après un accident, bagages et équipement sportif.</p></div>
+  </div>
+  <p class="lead">Couvre par exemple une maladie ou un accident (y compris d’un membre de la famille vivant avec vous), des congés annulés, un deuil, des catastrophes naturelles, le vol de la voiture avant le départ.</p>
+  <div class="btns"><a class="btn" href="https://www.bookingcare.travel/en/">Activer BookingCare en 2 minutes</a></div>
+  <small>Service facultatif proposé par BookingCare (Assiglobal S.r.l.). Franchises et plafonds dans les conditions de la police, sur leur site.</small>`,
+ rif_aho:`<h2>Déchets et tri sélectif</h2>
+  <p class="lead">À Alghero, les déchets sont collectés <b>en porte-à-porte partout, campagne comprise</b>. Vous trouverez des bacs de couleur dans la maison : triez vos déchets et sortez le bon bac <b>devant le portail</b> le jour et à l’heure indiqués.</p>
+  <div class="week">
+   <div class="day"><b>Lun</b><span class="chip u">Organique</span><span class="chip n">Couches</span></div>
+   <div class="day"><b>Mar</b><span class="chip c">Papier</span><span class="chip n">Couches</span></div>
+   <div class="day"><b>Mer</b><span class="chip u">Organique</span><span class="chip v">Verre</span></div>
+   <div class="day"><b>Jeu</b><span class="chip s">Ordures ménagères</span><span class="chip n">Couches</span></div>
+   <div class="day"><b>Ven</b><span class="chip p">Plastique et canettes</span></div>
+   <div class="day"><b>Sam</b><span class="chip u">Organique</span><span class="chip n">Couches</span></div>
+   <div class="day"><b>Dim</b></div>
+  </div>
+  <h3>Quand sortir le bac</h3>
+  <div class="times">
+   <div>Ville et Fertilia<b>20h – 4h</b>la veille de la collecte</div>
+   <div>Villas à la campagne et villages<b>avant 8h30</b>le jour de la collecte</div>
+   <div>Vieille ville<b>6h – 9h</b>le jour de la collecte</div>
+  </div>
+  <ul class="list">
+   <li>Après la collecte, rentrez le bac derrière le portail. La commune verbalise les bacs laissés dehors au mauvais moment.</li>
+   <li>Les déchets organiques vont dans des sacs compostables fermés. Le papier et le verre se mettent en vrac, sans sacs en plastique.</li>
+   <li>Pas de sacs noirs et rien par terre.</li>
+  </ul>
+  <div class="warn"><b>Le jour du départ, la maison doit être laissée sans aucun déchet.</b> Le dernier jour, les déchets restants qui ne peuvent pas être sortis pour la collecte doivent être apportés à l’un de ces points :
+   <div class="eco"><b>Point de collecte Galboneddu<em>conseillé</em></b><span>Via delle Fornaie 24, à l’intérieur de la déchetterie. Accepte tous les déchets ménagers : ordures ménagères, organique, plastique, papier et verre. Lun–ven 7h–16h30 · sam et dim 7h–18h</span><a class="btn ghost" href="${map('Isola ecologica Galboneddu Via delle Fornaie 24 Alghero')}">Carte</a></div><div class="eco"><b>Déchetterie Ungias-Galantè</b><span>Uniquement plastique et canettes, papier, verre (pas d’organique ni d’ordures ménagères). Lun–sam 8h–18h, en été 8h–20h</span><a class="btn ghost" href="${map('Ecocentro Ungias Galantè Alghero')}">Carte</a></div><div class="eco"><b>Déchetterie Santa Maria La Palma</b><span>Uniquement plastique et canettes, papier, verre (pas d’organique ni d’ordures ménagères). Horaires variables selon le jour, fermée le dimanche</span><a class="btn ghost" href="${map('Ecocentro Santa Maria La Palma Alghero')}">Carte</a></div>
+   <p class="small">Fermé les jours fériés. Les horaires peuvent changer : <a href="https://www.differenziamoalghero.it/centri-di-raccolta">horaires actuels de la commune</a>.</p></div>
+  <div class="btns"><a class="btn" href="https://www.differenziamoalghero.it/calendario">Calendrier officiel de la commune</a></div>`,
+ rif_nord:`<h2>Déchets et tri sélectif</h2>
+  <p class="lead">Chaque commune a son propre calendrier. À l’arrivée, Antonietta vous expliquera les jours, les horaires et où se trouvent les bacs.</p>
+  <div class="warn"><b>Le jour du départ, la maison doit être laissée sans aucun déchet.</b> Merci de trier pendant votre séjour : organique, plastique, papier, verre et ordures ménagères.</div>`,
+ checkout:`<h2>Départ</h2>
+  <div class="big"><strong>10h</strong><span>vous voulez partir plus tard ? Demandez-nous et nous vous dirons si c’est possible</span></div>
+  <h3>Avant de partir</h3>
+  <ul class="list">
+   <li>Lavez la vaisselle et rangez-la <b>dans le lave-vaisselle</b>.</li>
+   <li>Videz le réfrigérateur.</li>
+   <li>Laissez la maison <b>sans aucun déchet</b> (voir Déchets).</li>
+   <li>Vous pouvez laisser le linge utilisé sur le lit.</li>
+   <li>Merci d’éteindre les lumières et la climatisation.</li>
+   <li>Fermez portes et fenêtres.</li>
+   <li>Remettez les clés à notre représentant, comme convenu à l’arrivée.</li>
+  </ul>`,
+ zone:{aho:'Alghero',pc:'Porto Cervo',pr:'Porto Rotondo',st:'Stintino',si:'Siniscola',or:'Orosei',ma:'Marritza',cp:'Costa Paradiso'},
+ beaches:'Plages',todo:'À faire',eat:'Restaurants',moveT:'Se déplacer',bikeT:'Vélos en ville',bikeP:'Avec l’application RideMovi, vous louez un vélo et le laissez où vous voulez.',bikeB:'Télécharger RideMovi',delT:'Livraison de repas',delP:'Deliveroo vous livre le dîner des restaurants du coin jusqu’à votre porte.',delB:'Ouvrir Deliveroo',bars:'Bars et clubs de plage',shop:'Courses',
+ sosTitle:'Urgences',sosLabels:['Urgences','Police','Pompiers','Ambulance'],local:'Adresses utiles',
+ contTitle:'Contacts',contLead:'Nous sommes là pour vous aider. Écrivez-nous sur WhatsApp pour n’importe quelle question.',ref:'Votre hôte local',boss:'Propriétaire',
+ draft:'Brouillon, à compléter avec Antonietta',
+ draft2:'Brouillon, à vérifier avec l’hôte local',
+ noRef:'Le nom et le numéro de votre hôte local vous seront envoyés par e-mail avant votre arrivée.',
+ askRef:'Demandez à votre hôte local : il connaît les meilleures adresses du coin.',
+ shopRef:'À l’arrivée, votre hôte vous indiquera le supermarché le plus proche.',
+ rifT:'Déchets et tri sélectif',whenT:'Quand sortir les bacs',
+ rifLead:'Ici aussi, les déchets sont collectés en porte-à-porte. Vous trouverez des bacs de couleur dans la maison : triez vos déchets et sortez les bacs les jours indiqués. Votre hôte vous confirmera le calendrier exact de votre rue à l’arrivée.',
+ rifCommon:['Déchets organiques dans des sacs compostables, papier et verre sans sacs en plastique.','Pas de sacs noirs : les ordures ménagères vont dans leur bac ou dans des sacs transparents.','Après la collecte, rentrez le bac à l’intérieur de la propriété.'],
+ rifDep:'<b>Le jour du départ, la maison doit être laissée sans aucun déchet.</b> Le dernier jour, les déchets restants qui ne peuvent pas être sortis pour la collecte doivent être apportés à la déchetterie :',
+ rifOff:'Calendrier officiel de la commune',
+ fnote:'Merci de nous avoir choisis. Si vous avez aimé votre séjour, un avis nous aide énormément !'
+};
+T.es={
+ h1:'Bienvenidos a Cerdeña',hsub:'Todo lo que necesitáis para vuestras vacaciones, en una sola página.',zlabel:'Vuestra zona',
+ menu:{checkin:'Check-in',arrivo:'Cómo llegar',park:'Aparcamiento',wifi:'Wi-Fi',regole:'Normas de la casa',rifiuti:'Basura',checkout:'Check-out',spiagge:'Playas y excursiones',mangiare:'Comer y beber',spesa:'Compras',sos:'Emergencias',contatti:'Contactos'},
+ maps:'Mapa',call:'Llamar',open:'Abrir',
+ checkin:`<h2>Check-in</h2>
+  <div class="big"><strong>16:00</strong><span>el check-in es gratuito de 16:00 a 21:00</span></div>
+  <p class="lead">Vuestro anfitrión local os recibe en persona. Si vais a llegar tarde, avisadle por WhatsApp, por favor.</p>
+  <div class="steps"><div><b>16:00–21:00</b><small>gratis</small></div><div><b>25 €</b><small>21:00–22:00</small></div><div><b>50 €</b><small>22:00–medianoche</small></div><div><b>80 €</b><small>después de medianoche</small></div></div>
+  <ul class="list">
+   <li><b>Check-in anticipado:</b> solo es posible si la casa está libre la noche anterior. Si no, se mantiene el horario indicado en vuestra reserva.</li>
+   <li><b>Documentación:</b> necesitamos un documento de identidad de cada huésped, como exige la ley italiana.</li>
+   <li><b>La tasa turística y la fianza</b> se pagan siempre <b>en efectivo a la llegada</b>. Los importes aparecen en la web donde habéis reservado.</li>
+  </ul>`,
+ arrivo:`<h2>Cómo llegar</h2>
+  <div class="cards">
+   <div class="card"><h4>En avión</h4><p>Alghero (AHO) · Olbia (OLB) · Cagliari (CAG)</p></div>
+   <div class="card"><h4>En ferry</h4><p>Porto Torres · Olbia · Cagliari</p><div class="btns"><a class="btn" href="https://responsive.traghettiper.it/?marea=S&affiliate=TP1888&portal=1067&locale=en">Reservad con el descuento ClickSardegna</a></div></div>
+   <div class="card"><h4>Alquiler de coche</h4><p>Una tarifa con descuento para los huéspedes de ClickSardegna.</p><div class="btns"><a class="btn" href="https://www.noleggiare.it/it/click-sardegna-10/">Reservad con el descuento ClickSardegna</a></div></div>
+  </div>`,
+ park:`<h2>Aparcamiento</h2>
+  <div class="cards">
+   <div class="card"><h4>En la ciudad</h4><p><b>Líneas azules</b>: de pago · <b>amarillas</b>: solo residentes · <b>blancas</b>: gratis, salvo que un cartel de «Residenti» indique lo contrario.</p><div class="btns"><a class="btn" href="https://www.easypark.com/en-it/download">Descargad EasyPark</a></div></div>
+   <div class="card"><h4>En las villas</h4><p>El aparcamiento está siempre dentro de la propiedad.</p></div>
+  </div>`,
+ wifi:`<h2>Wi-Fi</h2>
+  <p class="lead">Vuestro anfitrión os da el nombre de la red y la contraseña en el check-in; también los encontraréis en la parte trasera del router (escanead el código QR).</p>
+  <div class="warn"><b>¿No hay internet?</b> Comprobad los cables, apagad el router, esperad 30 segundos y volved a encenderlo.</div>`,
+ regole:`<h2>Normas de la casa</h2>
+  <p class="lead">Por favor, cuidad la casa como si fuera vuestra, o incluso mejor. ¡Gracias!</p>
+  <ul class="list">
+   <li><b>Solo los huéspedes de la reserva.</b> No se aceptan huéspedes adicionales. Si excepcionalmente se permiten, pagan una tarifa diaria extra más la tasa turística y los gastos de servicio.</li>
+   <li>Prohibido fumar dentro. Mascotas solo si se ha acordado previamente.</li>
+   <li>Horario de descanso de 23:00 a 8:00: por favor, respetad a los vecinos.</li>
+   <li>Nada de bañadores mojados, crema solar ni arena en sofás y camas. Por favor, quitad la arena de los zapatos antes de entrar.</li>
+   <li>No limpiéis pescado dentro de casa y, por favor, no saquéis los muebles fuera.</li>
+   <li><b>Prohibidas las fiestas y los eventos</b>, aunque sea con pocas personas más.</li>
+   <li><b>Barbacoa solo con carbón</b>, donde haya barbacoa. Nada de fuegos abiertos ni colillas en la vegetación: en verano rigen las normas regionales contra incendios.</li>
+   <li>En Cerdeña el agua es un bien precioso: por favor, no la desperdiciéis, no lavéis coches ni barcos y no llenéis piscinas hinchables.</li>
+   <li>Aire acondicionado: apagadlo cuando salgáis y mantened puertas y ventanas cerradas mientras esté encendido.</li>
+   <li>Piscina: usadla con cuidado y bajo vuestra responsabilidad. Los niños siempre con un adulto, nada de vidrio cerca del agua.</li>
+   <li><b>Las toallas de baño se quedan en casa.</b> Para la playa traed vuestras propias toallas o alquiladlas con nosotros: <b>10 € por persona y semana</b>.</li>
+   <li>Solo papel higiénico en el inodoro: muchas villas tienen fosa séptica.</li>
+   <li>Cerrad puertas y ventanas cuando salgáis.</li>
+   <li>Si algo se rompe, avisadnos enseguida, por favor. Los daños causados por descuido se descuentan de la fianza.</li>
+   <li>Por favor, respetad la hora del check-out: después de vosotros llegan el personal de limpieza y los nuevos huéspedes.</li>
+   <li>Llaves perdidas: <b>80 €</b> · llaves olvidadas dentro: <b>150 €</b>.</li>
+  </ul>`,
+ ins:`<h2>Proteged vuestras vacaciones</h2>
+  <p class="lead">¿Un imprevisto antes de salir? Con <b>BookingCare</b> recuperáis el coste de la estancia incluso con una tarifa no reembolsable, dentro de las condiciones de la póliza.</p>
+  <div class="clock">⏱ Solo se puede activar en las 48 horas siguientes a la reserva</div>
+  <div class="cards">
+   <div class="card"><h4>Cancelación</h4><b>4,8 %</b><p>de la estancia. Cancelación, estancia interrumpida, llegada tardía, salida anticipada.</p></div>
+   <div class="card"><h4>Viaje</h4><b>5,65 %</b><p>estancia + vuelo, tren o ferry.</p></div>
+   <div class="card"><h4>Outdoor</h4><b>3 € al día</b><p>por persona: gastos médicos tras un accidente, equipaje y material deportivo.</p></div>
+  </div>
+  <p class="lead">Cubre, por ejemplo, enfermedad o lesión (también de un familiar que conviva con vosotros), vacaciones laborales canceladas, fallecimiento, catástrofes naturales, robo del coche antes de la salida.</p>
+  <div class="btns"><a class="btn" href="https://www.bookingcare.travel/en/">Activad BookingCare en 2 minutos</a></div>
+  <small>Servicio opcional de BookingCare (Assiglobal S.r.l.). Franquicias y límites en las condiciones de la póliza, en su web.</small>`,
+ rif_aho:`<h2>Basura y reciclaje</h2>
+  <p class="lead">En Alghero la basura se recoge <b>puerta a puerta en todas partes, campo incluido</b>. En la casa encontraréis cubos de colores: separad los residuos y sacad el cubo correcto <b>fuera de la verja</b> el día y a la hora indicados.</p>
+  <div class="week">
+   <div class="day"><b>Lun</b><span class="chip u">Orgánico</span><span class="chip n">Pañales</span></div>
+   <div class="day"><b>Mar</b><span class="chip c">Papel</span><span class="chip n">Pañales</span></div>
+   <div class="day"><b>Mié</b><span class="chip u">Orgánico</span><span class="chip v">Vidrio</span></div>
+   <div class="day"><b>Jue</b><span class="chip s">Resto</span><span class="chip n">Pañales</span></div>
+   <div class="day"><b>Vie</b><span class="chip p">Plástico y latas</span></div>
+   <div class="day"><b>Sáb</b><span class="chip u">Orgánico</span><span class="chip n">Pañales</span></div>
+   <div class="day"><b>Dom</b></div>
+  </div>
+  <h3>Cuándo sacar el cubo</h3>
+  <div class="times">
+   <div>Ciudad y Fertilia<b>20:00 – 4:00</b>la noche antes de la recogida</div>
+   <div>Villas en el campo y pueblos<b>antes de las 8:30</b>el día de la recogida</div>
+   <div>Casco antiguo<b>6:00 – 9:00</b>el día de la recogida</div>
+  </div>
+  <ul class="list">
+   <li>Después de la recogida, volved a meter el cubo dentro de la verja. El ayuntamiento multa los cubos que se dejan fuera en horario incorrecto.</li>
+   <li>El orgánico va en bolsas compostables cerradas. El papel y el vidrio, sueltos, sin bolsas de plástico.</li>
+   <li>Nada de bolsas negras y nada abandonado en el suelo.</li>
+  </ul>
+  <div class="warn"><b>El día de la salida la casa debe quedar sin basura.</b> El último día, la basura que quede y no se pueda sacar para la recogida debe llevarse a uno de estos puntos:
+   <div class="eco"><b>Isla ecológica de Galboneddu<em>recomendada</em></b><span>Via delle Fornaie 24, dentro del centro de reciclaje. Acepta todos los residuos domésticos: resto, orgánico, plástico, papel y vidrio. Lun–Vie 7:00–16:30 · Sáb y Dom 7:00–18:00</span><a class="btn ghost" href="${map('Isola ecologica Galboneddu Via delle Fornaie 24 Alghero')}">Mapa</a></div><div class="eco"><b>Centro de reciclaje Ungias-Galantè</b><span>Solo plástico y latas, papel y vidrio (ni orgánico ni resto). Lun–Sáb 8:00–18:00, en verano 8:00–20:00</span><a class="btn ghost" href="${map('Ecocentro Ungias Galantè Alghero')}">Mapa</a></div><div class="eco"><b>Centro de reciclaje Santa Maria La Palma</b><span>Solo plástico y latas, papel y vidrio (ni orgánico ni resto). El horario varía según el día, cerrado los domingos</span><a class="btn ghost" href="${map('Ecocentro Santa Maria La Palma Alghero')}">Mapa</a></div>
+   <p class="small">Cerrado los festivos nacionales. Los horarios pueden cambiar: <a href="https://www.differenziamoalghero.it/centri-di-raccolta">horarios actualizados del ayuntamiento</a>.</p></div>
+  <div class="btns"><a class="btn" href="https://www.differenziamoalghero.it/calendario">Calendario oficial del ayuntamiento</a></div>`,
+ rif_nord:`<h2>Basura y reciclaje</h2>
+  <p class="lead">Cada municipio tiene su propio calendario. En el check-in Antonietta os explicará los días, los horarios y dónde están los cubos.</p>
+  <div class="warn"><b>El día de la salida la casa debe quedar sin basura.</b> Por favor, separadla durante la estancia: orgánico, plástico, papel, vidrio y resto.</div>`,
+ checkout:`<h2>Check-out</h2>
+  <div class="big"><strong>10:00</strong><span>¿queréis salir más tarde? Preguntadnos y os diremos si es posible</span></div>
+  <h3>Antes de iros</h3>
+  <ul class="list">
+   <li>Lavad los platos y ponedlos <b>en el lavavajillas</b>.</li>
+   <li>Vaciad la nevera.</li>
+   <li>Dejad la casa <b>sin basura</b> (ver Basura).</li>
+   <li>Podéis dejar la ropa de cama usada sobre la cama.</li>
+   <li>Por favor, apagad las luces y el aire acondicionado.</li>
+   <li>Cerrad puertas y ventanas.</li>
+   <li>Entregad las llaves a nuestro representante, como se acordó en el check-in.</li>
+  </ul>`,
+ zone:{aho:'Alghero',pc:'Porto Cervo',pr:'Porto Rotondo',st:'Stintino',si:'Siniscola',or:'Orosei',ma:'Marritza',cp:'Costa Paradiso'},
+ beaches:'Playas',todo:'Qué hacer',eat:'Restaurantes',moveT:'Cómo moverse',bikeT:'Bicis por la ciudad',bikeP:'Con la app RideMovi podéis alquilar una bici y dejarla donde queráis.',bikeB:'Descargad RideMovi',delT:'Comida a domicilio',delP:'Deliveroo os lleva la cena de los restaurantes de la zona hasta la puerta.',delB:'Abrir Deliveroo',bars:'Bares y chiringuitos',shop:'Compras',
+ sosTitle:'Emergencias',sosLabels:['Emergencias','Policía','Bomberos','Ambulancia'],local:'Direcciones útiles',
+ contTitle:'Contactos',contLead:'Estamos aquí para ayudaros. Escribidnos por WhatsApp para cualquier cosa.',ref:'Vuestro anfitrión local',boss:'Titular',
+ draft:'Borrador, pendiente de completar con Antonietta',
+ draft2:'Borrador, pendiente de revisar con el anfitrión local',
+ noRef:'El nombre y el número de vuestro anfitrión local os llegarán por correo electrónico antes de la llegada.',
+ askRef:'Preguntad a vuestro anfitrión local: conoce los mejores sitios de la zona.',
+ shopRef:'En el check-in vuestro anfitrión os indicará el supermercado más cercano.',
+ rifT:'Basura y reciclaje',whenT:'Cuándo sacar los cubos',
+ rifLead:'Aquí también la basura se recoge puerta a puerta. En la casa encontraréis cubos de colores: separad los residuos y sacad los cubos los días indicados. Vuestro anfitrión os confirmará en el check-in el calendario exacto de vuestra calle.',
+ rifCommon:['El orgánico en bolsas compostables; el papel y el vidrio, sin bolsas de plástico.','Nada de bolsas negras: el resto va en su propio cubo o en bolsas transparentes.','Después de la recogida, volved a meter el cubo dentro de la propiedad.'],
+ rifDep:'<b>El día de la salida la casa debe quedar sin basura.</b> El último día, la basura que quede y no se pueda sacar para la recogida debe llevarse al centro de reciclaje:',
+ rifOff:'Calendario oficial del ayuntamiento',
+ fnote:'Gracias por elegirnos. Si habéis disfrutado de la estancia, ¡una reseña nos ayuda muchísimo!'
+};
+T.pl={
+ h1:'Witamy na Sardynii',hsub:'Wszystko, czego potrzebujecie na wakacje, na jednej stronie.',zlabel:'Wasza okolica',
+ menu:{checkin:'Zameldowanie',arrivo:'Dojazd',park:'Parking',wifi:'Wi-Fi',regole:'Zasady domu',rifiuti:'Śmieci',checkout:'Wymeldowanie',spiagge:'Plaże i wycieczki',mangiare:'Jedzenie i napoje',spesa:'Zakupy',sos:'Pomoc w nagłych wypadkach',contatti:'Kontakt'},
+ maps:'Mapa',call:'Zadzwoń',open:'Otwórz',
+ checkin:`<h2>Zameldowanie</h2>
+  <div class="big"><strong>16:00</strong><span>zameldowanie jest bezpłatne od 16:00 do 21:00</span></div>
+  <p class="lead">Wasz lokalny opiekun powita Was osobiście. Jeśli się spóźniacie, dajcie mu znać na WhatsAppie.</p>
+  <div class="steps"><div><b>16:00–21:00</b><small>bezpłatnie</small></div><div><b>€25</b><small>21:00–22:00</small></div><div><b>€50</b><small>22:00–północ</small></div><div><b>€80</b><small>po północy</small></div></div>
+  <ul class="list">
+   <li><b>Wcześniejsze zameldowanie:</b> możliwe tylko wtedy, gdy dom jest wolny poprzedniej nocy. W przeciwnym razie obowiązuje godzina podana w rezerwacji.</li>
+   <li><b>Dokument tożsamości:</b> zgodnie z włoskim prawem potrzebujemy dokumentu tożsamości każdego gościa.</li>
+   <li><b>Opłatę turystyczną i kaucję</b> zawsze płaci się <b>gotówką przy przyjeździe</b>. Kwoty są podane na stronie, na której dokonaliście rezerwacji.</li>
+  </ul>`,
+ arrivo:`<h2>Dojazd</h2>
+  <div class="cards">
+   <div class="card"><h4>Samolotem</h4><p>Alghero (AHO) · Olbia (OLB) · Cagliari (CAG)</p></div>
+   <div class="card"><h4>Promem</h4><p>Porto Torres · Olbia · Cagliari</p><div class="btns"><a class="btn" href="https://responsive.traghettiper.it/?marea=S&affiliate=TP1888&portal=1067&locale=en">Zarezerwujcie ze zniżką ClickSardegna</a></div></div>
+   <div class="card"><h4>Wynajem samochodu</h4><p>Specjalna, obniżona cena dla gości ClickSardegna.</p><div class="btns"><a class="btn" href="https://www.noleggiare.it/it/click-sardegna-10/">Zarezerwujcie ze zniżką ClickSardegna</a></div></div>
+  </div>`,
+ park:`<h2>Parking</h2>
+  <div class="cards">
+   <div class="card"><h4>W mieście</h4><p><b>Niebieskie linie</b>: płatne · <b>żółte</b>: tylko dla mieszkańców · <b>białe</b>: bezpłatne, chyba że znak «Residenti» mówi inaczej.</p><div class="btns"><a class="btn" href="https://www.easypark.com/en-it/download">Pobierz EasyPark</a></div></div>
+   <div class="card"><h4>Przy willach</h4><p>Parking jest zawsze na terenie posesji.</p></div>
+  </div>`,
+ wifi:`<h2>Wi-Fi</h2>
+  <p class="lead">Nazwę sieci i hasło poda Wam opiekun przy zameldowaniu albo znajdziecie je z tyłu routera (zeskanujcie kod QR).</p>
+  <div class="warn"><b>Nie ma internetu?</b> Sprawdźcie kable, wyłączcie router, odczekajcie 30 sekund i włączcie go ponownie.</div>`,
+ regole:`<h2>Zasady domu</h2>
+  <p class="lead">Traktujcie dom jak własny, a nawet lepiej. Dziękujemy!</p>
+  <ul class="list">
+   <li><b>Tylko goście ujęci w rezerwacji.</b> Dodatkowe osoby nie są przyjmowane. Jeśli wyjątkowo zostaną dopuszczone, płacą dodatkową stawkę dzienną oraz opłatę turystyczną i koszty obsługi.</li>
+   <li>Zakaz palenia w środku. Zwierzęta tylko po wcześniejszym uzgodnieniu.</li>
+   <li>Cisza nocna od 23:00 do 8:00: prosimy o szacunek dla sąsiadów.</li>
+   <li>Żadnych mokrych strojów kąpielowych, kremu do opalania ani piasku na sofach i łóżkach. Przed wejściem prosimy otrzepać buty z piasku.</li>
+   <li>Nie czyścimy ryb w domu i prosimy nie wynosić mebli na zewnątrz.</li>
+   <li><b>Żadnych imprez ani wydarzeń</b>, nawet z kilkoma dodatkowymi osobami.</li>
+   <li><b>Grill tylko na węgiel drzewny</b>, tam gdzie grill jest dostępny. Żadnego otwartego ognia i niedopałków w roślinności: latem obowiązują regionalne przepisy przeciwpożarowe.</li>
+   <li>Woda na Sardynii jest cenna: prosimy jej nie marnować, nie myć samochodów ani łodzi i nie napełniać dmuchanych basenów.</li>
+   <li>Klimatyzacja: wyłączajcie ją, gdy wychodzicie, i trzymajcie drzwi i okna zamknięte, gdy jest włączona.</li>
+   <li>Basen: korzystajcie z niego ostrożnie i na własną odpowiedzialność. Dzieci zawsze pod opieką dorosłego, żadnego szkła przy wodzie.</li>
+   <li><b>Ręczniki kąpielowe zostają w domu.</b> Na plażę weźcie własne ręczniki albo wypożyczcie je od nas: <b>€10 za osobę na tydzień</b>.</li>
+   <li>Do toalety wrzucamy tylko papier toaletowy: wiele willi ma szambo.</li>
+   <li>Zamykajcie drzwi i okna, gdy wychodzicie.</li>
+   <li>Jeśli coś się zepsuje, dajcie nam znać od razu. Szkody wynikające z nieostrożności są potrącane z kaucji.</li>
+   <li>Prosimy przestrzegać godziny wymeldowania: po Was przychodzą sprzątający i nowi goście.</li>
+   <li>Zgubione klucze: <b>€80</b> · klucze zatrzaśnięte w środku: <b>€150</b>.</li>
+  </ul>`,
+ ins:`<h2>Zabezpieczcie swoje wakacje</h2>
+  <p class="lead">Coś nieprzewidzianego przed wyjazdem? Z <b>BookingCare</b> odzyskacie koszt pobytu nawet przy stawce bezzwrotnej, zgodnie z warunkami polisy.</p>
+  <div class="clock">⏱ Można aktywować tylko w ciągu 48 godzin od rezerwacji</div>
+  <div class="cards">
+   <div class="card"><h4>Rezygnacja</h4><b>4.8%</b><p>wartości pobytu. Rezygnacja, przerwany pobyt, późny przyjazd, wcześniejszy wyjazd.</p></div>
+   <div class="card"><h4>Podróż</h4><b>5.65%</b><p>pobyt + lot, pociąg lub prom.</p></div>
+   <div class="card"><h4>Outdoor</h4><b>€3 dziennie</b><p>za osobę: koszty leczenia po wypadku, bagaż i sprzęt sportowy.</p></div>
+  </div>
+  <p class="lead">Obejmuje na przykład chorobę lub uraz (także członka rodziny mieszkającego z Wami), odwołany urlop, żałobę, klęski żywiołowe, kradzież samochodu przed wyjazdem.</p>
+  <div class="btns"><a class="btn" href="https://www.bookingcare.travel/en/">Aktywujcie BookingCare w 2 minuty</a></div>
+  <small>Usługa opcjonalna świadczona przez BookingCare (Assiglobal S.r.l.). Udział własny i limity w warunkach polisy na ich stronie.</small>`,
+ rif_aho:`<h2>Śmieci i segregacja</h2>
+  <p class="lead">W Alghero śmieci odbierane są <b>spod drzwi wszędzie, także poza miastem</b>. W domu znajdziecie kolorowe pojemniki: segregujcie śmieci i wystawiajcie właściwy pojemnik <b>przed bramę</b> w podanym dniu i o podanej godzinie.</p>
+  <div class="week">
+   <div class="day"><b>Pon</b><span class="chip u">Bio</span><span class="chip n">Pieluchy</span></div>
+   <div class="day"><b>Wt</b><span class="chip c">Papier</span><span class="chip n">Pieluchy</span></div>
+   <div class="day"><b>Śr</b><span class="chip u">Bio</span><span class="chip v">Szkło</span></div>
+   <div class="day"><b>Czw</b><span class="chip s">Zmieszane</span><span class="chip n">Pieluchy</span></div>
+   <div class="day"><b>Pt</b><span class="chip p">Plastik i puszki</span></div>
+   <div class="day"><b>Sob</b><span class="chip u">Bio</span><span class="chip n">Pieluchy</span></div>
+   <div class="day"><b>Nd</b></div>
+  </div>
+  <h3>Kiedy wystawić pojemnik</h3>
+  <div class="times">
+   <div>Miasto i Fertilia<b>20:00 – 4:00</b>wieczorem przed dniem odbioru</div>
+   <div>Wille poza miastem i wioski<b>do 8:30</b>w dniu odbioru</div>
+   <div>Stare miasto<b>6:00 – 9:00</b>w dniu odbioru</div>
+  </div>
+  <ul class="list">
+   <li>Po odbiorze wstawcie pojemnik z powrotem za bramę. Gmina karze mandatem za pojemniki wystawione o niewłaściwej porze.</li>
+   <li>Odpady bio wrzucamy w zamkniętych workach kompostowalnych. Papier i szkło luzem, bez plastikowych worków.</li>
+   <li>Żadnych czarnych worków i niczego zostawionego na ziemi.</li>
+  </ul>
+  <div class="warn"><b>W dniu wyjazdu w domu nie mogą zostać żadne śmieci.</b> Ostatniego dnia śmieci, których nie da się już wystawić do odbioru, trzeba zawieźć do jednego z tych punktów:
+   <div class="eco"><b>Wyspa ekologiczna Galboneddu<em>polecamy</em></b><span>Via delle Fornaie 24, na terenie punktu zbiórki odpadów. Przyjmuje wszystkie odpady domowe: zmieszane, bio, plastik, papier i szkło. Pon–Pt 7:00–16:30 · Sob i Nd 7:00–18:00</span><a class="btn ghost" href="${map('Isola ecologica Galboneddu Via delle Fornaie 24 Alghero')}">Mapa</a></div><div class="eco"><b>Punkt zbiórki odpadów Ungias-Galantè</b><span>Tylko plastik i puszki, papier, szkło (bez bio i zmieszanych). Pon–Sob 8:00–18:00, latem 8:00–20:00</span><a class="btn ghost" href="${map('Ecocentro Ungias Galantè Alghero')}">Mapa</a></div><div class="eco"><b>Punkt zbiórki odpadów Santa Maria La Palma</b><span>Tylko plastik i puszki, papier, szkło (bez bio i zmieszanych). Godziny zależą od dnia, w niedzielę zamknięte</span><a class="btn ghost" href="${map('Ecocentro Santa Maria La Palma Alghero')}">Mapa</a></div>
+   <p class="small">Zamknięte w święta państwowe. Godziny mogą się zmienić: <a href="https://www.differenziamoalghero.it/centri-di-raccolta">aktualne godziny na stronie gminy</a>.</p></div>
+  <div class="btns"><a class="btn" href="https://www.differenziamoalghero.it/calendario">Oficjalny kalendarz gminy</a></div>`,
+ rif_nord:`<h2>Śmieci i segregacja</h2>
+  <p class="lead">Każda gmina ma własny kalendarz. Przy zameldowaniu Antonietta wyjaśni Wam dni, godziny i gdzie stoją pojemniki.</p>
+  <div class="warn"><b>W dniu wyjazdu w domu nie mogą zostać żadne śmieci.</b> Prosimy segregować je przez cały pobyt: bio, plastik, papier, szkło i zmieszane.</div>`,
+ checkout:`<h2>Wymeldowanie</h2>
+  <div class="big"><strong>10:00</strong><span>chcecie wyjechać później? Zapytajcie nas, a powiemy, czy to możliwe</span></div>
+  <h3>Przed wyjazdem</h3>
+  <ul class="list">
+   <li>Umyjcie naczynia i włóżcie je <b>do zmywarki</b>.</li>
+   <li>Opróżnijcie lodówkę.</li>
+   <li>Zostawcie dom <b>bez śmieci</b> (zob. Śmieci).</li>
+   <li>Używaną pościel możecie zostawić na łóżku.</li>
+   <li>Prosimy wyłączyć światła i klimatyzację.</li>
+   <li>Zamknijcie drzwi i okna.</li>
+   <li>Oddajcie klucze naszemu przedstawicielowi, tak jak ustaliliście przy zameldowaniu.</li>
+  </ul>`,
+ zone:{aho:'Alghero',pc:'Porto Cervo',pr:'Porto Rotondo',st:'Stintino',si:'Siniscola',or:'Orosei',ma:'Marritza',cp:'Costa Paradiso'},
+ beaches:'Plaże',todo:'Co robić',eat:'Restauracje',moveT:'Poruszanie się',bikeT:'Rowery w mieście',bikeP:'Z aplikacją RideMovi wypożyczycie rower i zostawicie go, gdzie chcecie.',bikeB:'Pobierz RideMovi',delT:'Jedzenie z dostawą',delP:'Deliveroo przywiezie Wam kolację z lokalnych restauracji pod same drzwi.',delB:'Otwórz Deliveroo',bars:'Bary i kluby plażowe',shop:'Zakupy',
+ sosTitle:'Pomoc w nagłych wypadkach',sosLabels:['Numer alarmowy','Policja','Straż pożarna','Pogotowie'],local:'Przydatne adresy',
+ contTitle:'Kontakt',contLead:'Jesteśmy tu, aby pomóc. Piszcie do nas na WhatsAppie w każdej sprawie.',ref:'Wasz lokalny opiekun',boss:'Właściciel',
+ draft:'Wersja robocza, do uzupełnienia z Antoniettą',
+ draft2:'Wersja robocza, do sprawdzenia z lokalnym opiekunem',
+ noRef:'Imię i numer Waszego lokalnego opiekuna otrzymacie e-mailem przed przyjazdem.',
+ askRef:'Zapytajcie lokalnego opiekuna: zna najlepsze miejsca w okolicy.',
+ shopRef:'Przy zameldowaniu opiekun pokaże Wam najbliższy supermarket.',
+ rifT:'Śmieci i segregacja',whenT:'Kiedy wystawiać pojemniki',
+ rifLead:'Tutaj również śmieci odbierane są spod drzwi. W domu znajdziecie kolorowe pojemniki: segregujcie śmieci i wystawiajcie pojemniki w podane dni. Dokładny kalendarz dla Waszej ulicy opiekun potwierdzi przy zameldowaniu.',
+ rifCommon:['Odpady bio w workach kompostowalnych, papier i szkło bez plastikowych worków.','Żadnych czarnych worków: odpady zmieszane wrzucamy do osobnego pojemnika lub w przezroczystych workach.','Po odbiorze wstawcie pojemnik z powrotem na teren posesji.'],
+ rifDep:'<b>W dniu wyjazdu w domu nie mogą zostać żadne śmieci.</b> Ostatniego dnia śmieci, których nie da się już wystawić do odbioru, trzeba zawieźć do punktu zbiórki odpadów:',
+ rifOff:'Oficjalny kalendarz gminy',
+ fnote:'Dziękujemy, że nas wybraliście. Jeśli pobyt Wam się podobał, opinia bardzo nam pomoże!'
+};
+
+/* ---------- zone ---------- */
+const Z={
+aho:{img:'img/alghero.jpg',
+ intro:{it:'Città catalana sul mare, con i bastioni, il centro storico e spiagge di sabbia bianca a pochi minuti.',en:'A Catalan town by the sea, with its ramparts, old town and white sand beaches a few minutes away.'},
+ beaches:[['Lido di Alghero','in città','in town'],['Maria Pia','pineta e dune · 5 min','pinewood and dunes · 5 min'],['Le Bombarde','acqua turchese · 15 min','turquoise water · 15 min'],['Mugoni','baia di Porto Conte · 20 min','Porto Conte bay · 20 min'],['La Pelosa, Stintino','una delle più belle d’Italia · 60 min','one of Italy’s finest · 60 min']],
+ todo:[['Grotte di Nettuno, Capo Caccia','20 min in auto, o in barca dal porto','20 min by car, or by boat from the harbour'],['Parco di Porto Conte','passeggiate e bici nella natura. Con l’app del parco avete biglietti, indicazioni per arrivare e tutte le attività','walks and cycling in nature. The park’s app has tickets, directions and everything you can do there',['Scarica l’app','Get the app','https://play.google.com/store/apps/details?id=org.tellingstones']],['Centro storico e bastioni','tramonto e aperitivo sul mare','sunset and aperitivo by the sea'],['Gite in barca','dalla Banchina Giuseppe Pezzi','from Banchina Giuseppe Pezzi']],
+ eat:[['Musciora','Via Giuseppe Mazzini 77','+39 079 973 7519'],['Le Ninfe','Spiaggia di Mugoni','+39 389 501 0935']],
+ bars:[['Riservato Beach Club','Lungomare Dante 28','+39 331 561 4121'],['Rafel Restaurant & Lounge','Via Lido 20','+39 338 135 9465'],['Il Chiosco','Lungomare Dante 30','+39 344 209 4615'],['J&B Le Bombarde Beach','Spiaggia Le Bombarde','+39 348 719 4048'],['Le Ninfe','Spiaggia di Mugoni','+39 389 501 0935'],['Embarcadero','Porto Conte, Via Porto Conte 99','+39 328 722 9911']],
+ shop:[['Lidl','Via Vittorio Emanuele II 219','8:00–20:00'],['Conad','Via Don Minzoni 46A','7:00–21:00'],['Mercato civico','Via Sassari 12','7:00–13:00, chiuso lunedì · closed Mon']],
+ local:[['Ospedale civile','Via Don Minzoni','+39 079 995 5111'],['Polizia','Via Don Minzoni 48','+39 079 936 9800'],['Farmacia','Via Fratelli Kennedy 10','+39 079 979260'],['Guardia medica','Viale I Maggio 2','+39 079 950613'],['Radio Taxi Alghero','Via Brigata Sassari 7','+39 079 989 2028']],
+ move:[['Radio Taxi Alghero',['+39 079 989 2028','+39 079 973 9795'],'taxi in città e per l’aeroporto','town taxi and airport rides'],['Venanzio, minivan','+39 320 092 4979','transfer privato fino a 8 persone','private transfer for up to 8 people']],
+ bike:'https://www.ridemovi.com/',
+ team:TEAM_AHO.slice(1)},
+pc:{img:'img/cervo.jpg',
+ intro:{it:'Il cuore della Costa Smeralda: porto dei superyacht, la Piazzetta e spiagge tra le più famose del Mediterraneo.',en:'The heart of the Costa Smeralda: superyacht marina, the Piazzetta and some of the Mediterranean’s most famous beaches.'},
+ beaches:[['Cala Granu','caletta per snorkeling','snorkelling cove'],['Liscia Ruja','lunga spiaggia bianca · 8 min','long white beach · 8 min'],['Capriccioli','baie turchesi · 10 min','turquoise bays · 10 min'],['Romazzino','12 min','12 min'],['Spiaggia del Principe','15 min','15 min'],['Cala di Volpe','15 min','15 min']],
+ todo:[['La Piazzetta','boutique, caffè e passeggiata serale','boutiques, cafés and evening stroll'],['Arcipelago di La Maddalena','gita in barca di un giorno dal porto','full-day boat trip from the marina'],['Tramonto in barca','lungo la Costa Smeralda','along the Costa Smeralda']],
+ eat:[['ConFusion','stella Michelin · fusion','Michelin star · fusion',''],['Zuma Porto Cervo','giapponese, vista porto','Japanese, marina views',''],['Il Cervo','cucina italiana','Italian','+39 0789 931630'],['Lu Pisantinu','cucina sarda, prenotare','Sardinian, book ahead',''],['Il Pescatore','pesce sul porto','seafood by the water','']],
+ bars:[['Phi Beach','beach club al tramonto','sunset beach club'],['Aqua Lounge','aperitivo vista mare','aperitivo with a view']],
+ shop:null,local:null,team:[ANTO],draft:true},
+pr:{img:'img/rotondo.jpg',
+ intro:{it:'Borgo elegante sul mare con piazzetta, porto turistico e calette tranquille, a 15 km da Olbia.',en:'An elegant seaside village with a piazzetta, marina and quiet coves, 15 km from Olbia.'},
+ beaches:[['Spiaggia Ira','in paese','in the village'],['Spiaggia di Marinella','5 min','5 min'],['Cala Sassari','acqua bassa, adatta ai bambini','shallow water, good for children']],
+ todo:[['Piazzetta San Marco e porto','passeggiata e aperitivo','stroll and aperitivo'],['Chiesa di San Lorenzo','sculture in legno','wooden sculptures'],['Isola di Tavolara','gita in barca','boat trip']],
+ eat:null,bars:null,shop:null,local:null,team:[ANTO],draft:true},
+st:{img:'img/stintino.jpg',
+ intro:{it:'Antico borgo di pescatori sulla punta nord-ovest della Sardegna, davanti all’isola dell’Asinara: qui c’è La Pelosa, una delle spiagge più belle del Mediterraneo.',en:'An old fishing village on Sardinia’s north-west tip, facing Asinara island, home to La Pelosa, one of the finest beaches in the Mediterranean.'},
+ beaches:[['La Pelosa','acqua bassa e turchese. In estate si entra solo con prenotazione e serve il telo con stuoia','shallow turquoise water. In summer entry is by booking only and a mat under the towel is required'],['La Pelosetta','accanto alla Pelosa, più raccolta','next to La Pelosa, smaller'],['Le Saline','lunga spiaggia vicino al paese','long beach near the village'],['Ezzi Mannu','dune e acqua cristallina, 5 km dal paese','dunes and crystal water, 5 km from the village']],
+ links:[['Prenota La Pelosa','Book La Pelosa','https://www.comune.stintino.ss.it/index.php/tzente/articoli/602']],
+ todo:[['Parco nazionale dell’Asinara','gita in barca dal porto di Stintino: asinelli bianchi e spiagge deserte','boat trip from Stintino harbour: white donkeys and empty beaches'],['Porto Mannu e porto Minori','passeggiata serale e pesce fresco','evening stroll and fresh fish'],['Museo della Tonnara','la storia della pesca del tonno','the history of tuna fishing']],
+ waste:{times:[['Tutto il paese','Whole village','entro le 8:00','by 8 am','il giorno di raccolta','on collection day']],extra:{it:'Usate solo i mastelli del Comune e non lasciateli dove c’è vento o animali.',en:'Use only the town’s bins and keep them away from wind and animals.'},eco:'Ecocentro Stintino',off:'https://www.comune.stintino.ss.it/index.php/tzente/articoli/508'},
+ eat:null,bars:null,shop:null,local:null,team:[],draft:2},
+si:{img:'img/siniscola.jpg',
+ intro:{it:'Sulla costa nord-est, sotto il Monte Albo: chilometri di spiagge bianche e pinete tra La Caletta, Santa Lucia e Capo Comino.',en:'On the north-east coast beneath Monte Albo: miles of white beaches and pinewoods between La Caletta, Santa Lucia and Capo Comino.'},
+ beaches:[['La Caletta','lunga spiaggia vicino al porto turistico','long beach by the marina'],['Santa Lucia','pineta, torre e acqua bassa','pinewood, tower and shallow water'],['Capo Comino','dune bianche e mare turchese','white dunes and turquoise sea'],['Sa Petra Ruja','scogli rossi e sabbia chiara','red rocks and pale sand'],['Berchida','tra le più belle della costa, strada sterrata','one of the finest on the coast, dirt road']],
+ todo:[['Monte Albo','escursioni e panorami sul mare','hiking with sea views'],['Porto della Caletta','passeggiata, gelato e gite in barca','stroll, ice cream and boat trips'],['Posada','borgo medievale con il castello, 15 min','medieval village with castle, 15 min']],
+ waste:{times:[['Siniscola, La Caletta, Santa Lucia','Siniscola, La Caletta, Santa Lucia','22:00 – 5:00','10 pm – 5 am','la sera prima della raccolta','the evening before collection']],extra:{it:'Il secco va solo in sacchetti semitrasparenti, mai in sacchi neri.',en:'General waste only in semi-transparent bags, never black bags.'},eco:'Ecocentro Siniscola zona industriale',off:'https://www.comune.siniscola.nu.it/it/novita/page/servizio-igiene-urbana-calendari-utenze-domestiche-in-area-urbana-e-area-vasta-utenze-non-domestiche'},
+ eat:null,bars:null,shop:null,local:null,team:[],draft:2},
+or:{img:'img/orosei.jpg',
+ intro:{it:'Il Golfo di Orosei: calette di ciottoli bianchi, oasi naturali e il mare più limpido della Sardegna orientale.',en:'The Gulf of Orosei: white-pebble coves, nature reserves and the clearest water on Sardinia’s east coast.'},
+ beaches:[['Cala Liberotto','baia riparata, ideale per famiglie','sheltered bay, great for families'],['Cala Ginepro','pineta e sabbia dorata','pinewood and golden sand'],['Bidderosa','oasi protetta, in estate accesso a numero chiuso','protected reserve, limited entry in summer'],['Su Barone','spiaggia lunga e tranquilla vicino al paese','long quiet beach near the town'],['Marina di Orosei','chilometri di sabbia alla foce del Cedrino','miles of sand at the Cedrino river mouth']],
+ todo:[['Gita in barca nel Golfo','Cala Luna e le grotte, partenze da Orosei e Cala Gonone','Cala Luna and the sea caves, from Orosei and Cala Gonone'],['Centro storico di Orosei','chiese e piazze in pietra','stone churches and squares'],['Grotta di Ispinigoli','grotta con una delle stalagmiti più alte d’Europa, 20 min','cave with one of Europe’s tallest stalagmites, 20 min']],
+ waste:{times:[],extra:{it:'La raccolta passa tutti i giorni dell’anno, tranne Natale, Capodanno e Pasquetta. Secco e plastica mai in sacchi neri.',en:'Collection runs every day of the year except Christmas, New Year’s Day and Easter Monday. No black bags for general waste or plastic.'},eco:'Isola ecologica Cala Liberotto',ecoNote:{it:'Cala Liberotto: aperta dal 1° giugno al 15 settembre, 8:00–12:00. Sas Mancas (Orosei): tutti i giorni 8:00–12:00.',en:'Cala Liberotto: open 1 June to 15 September, 8 am–12 noon. Sas Mancas (Orosei): every day 8 am–12 noon.'},eco2:'Isola ecologica Sas Mancas Orosei',off:'https://www.comune.orosei.nu.it/'},
+ eat:null,bars:null,shop:null,local:null,team:[],draft:2},
+ma:{img:'img/platamona.jpg',
+ intro:{it:'Marina di Sorso, sul Golfo dell’Asinara: una lunga spiaggia di sabbia fine con pinete alle spalle, tra Platamona e Castelsardo.',en:'Marina di Sorso on the Gulf of Asinara: a long fine-sand beach backed by pinewoods, between Platamona and Castelsardo.'},
+ beaches:[['Spiaggia di Marritza','sabbia fine e fondale basso','fine sand and shallow water'],['Platamona','chilometri di spiaggia e stabilimenti','miles of beach with beach clubs'],['Foce del Silis','spiaggia libera e più tranquilla','free and quieter beach'],['Lu Bagnu, Castelsardo','calette tra gli scogli, 15 min','coves between the rocks, 15 min']],
+ todo:[['Castelsardo','borgo medievale sul mare e cesti intrecciati, 15 min','medieval seaside village and woven baskets, 15 min'],['Sorso','centro storico e vini locali (Moscato e Cannonau)','old town and local wines (Moscato and Cannonau)'],['Sassari','la seconda città della Sardegna, 20 min','Sardinia’s second city, 20 min']],
+ waste:{times:[['Sorso e Marina di Sorso','Sorso and Marina di Sorso','18:00 – 6:00','6 pm – 6 am','la sera prima della raccolta','the evening before collection']],extra:{it:'I mastelli vanno sul suolo pubblico davanti casa e, dopo lo svuotamento, si riportano dentro.',en:'Put the bins on the public road in front of the house and bring them back in after collection.'},eco:'Centro di raccolta Sorso Serra Niedda',off:'https://www.gesenu.it/pagine/calendari-sorso'},
+ eat:null,bars:null,shop:null,local:null,team:[],draft:2},
+cp:{img:'img/paradiso.jpg',
+ intro:{it:'Rocce di granito rosso a picco su un mare cristallino, sulla costa nord tra Isola Rossa e Santa Teresa: natura selvaggia e calette nascoste.',en:'Red granite cliffs over crystal-clear water on the north coast between Isola Rossa and Santa Teresa: wild nature and hidden coves.'},
+ beaches:[['Li Cossi','la spiaggia simbolo, tra rocce rosse. Sentiero a piedi di circa 15 minuti','the iconic beach among red rocks. About 15 minutes on foot'],['Cala Sarraina','caletta sabbiosa tra le rocce','sandy cove between the rocks'],['Isola Rossa','spiaggia del Longaroni e porticciolo, 15 min','Longaroni beach and small harbour, 15 min'],['Rena Majore','dune e acqua cristallina, 20 min','dunes and crystal water, 20 min']],
+ todo:[['Isola Rossa','borgo di pescatori, torre e gite in barca','fishing village, tower and boat trips'],['Snorkeling','fondali tra i più belli del nord Sardegna','some of the best snorkelling in north Sardinia'],['Castelsardo','borgo medievale, 40 min','medieval village, 40 min']],
+ waste:{times:[],extra:{it:'Costa Paradiso è nel Comune di Trinità d’Agultu e Vignola: giorni e punti di raccolta ve li spiega il referente al check-in.',en:'Costa Paradiso belongs to the town of Trinità d’Agultu e Vignola: your host will explain days and collection points at check-in.'},eco:'Ecocentro Trinità d Agultu',off:''},
+ eat:null,bars:null,shop:null,local:null,team:[],draft:2}};
+
+/* ---------- render ---------- */
+let lang='it',zone='aho';
+try{const s=localStorage.getItem('wb_lang');const n=(navigator.language||'en').slice(0,2);lang=s||(LANGS.some(l=>l[0]===n)?n:'en');zone=localStorage.getItem('wb_zone')||'aho'}catch(e){}
+const ZT={};
+ZT.de={"At check-in Antonietta will show you the nearest supermarket.":"Beim Check-in zeigt Ihnen Antonietta den nächstgelegenen Supermarkt.",
+"A Catalan town by the sea, with its ramparts, old town and white sand beaches a few minutes away.": "Eine katalanische Stadt am Meer, mit Stadtmauer, Altstadt und weißen Sandstränden nur wenige Minuten entfernt.",
+"in town": "in der Stadt",
+"pinewood and dunes · 5 min": "Pinienwald und Dünen · 5 Min.",
+"turquoise water · 15 min": "türkisblaues Wasser · 15 Min.",
+"Porto Conte bay · 20 min": "Bucht von Porto Conte · 20 Min.",
+"one of Italy’s finest · 60 min": "einer der schönsten Italiens · 60 Min.",
+"20 min by car, or by boat from the harbour": "20 Min. mit dem Auto oder mit dem Boot vom Hafen",
+"walks and cycling in nature. The park’s app has tickets, directions and everything you can do there": "Wandern und Radfahren in der Natur. In der App des Parks finden Sie Tickets, Wegbeschreibungen und alle Angebote",
+"Get the app": "App holen",
+"sunset and aperitivo by the sea": "Sonnenuntergang und Aperitivo am Meer",
+"from Banchina Giuseppe Pezzi": "ab Banchina Giuseppe Pezzi",
+"town taxi and airport rides": "Taxi in der Stadt und Fahrten zum Flughafen",
+"private transfer for up to 8 people": "privater Transfer für bis zu 8 Personen",
+"The heart of the Costa Smeralda: superyacht marina, the Piazzetta and some of the Mediterranean’s most famous beaches.": "Das Herz der Costa Smeralda: Superyacht-Hafen, die Piazzetta und einige der berühmtesten Strände des Mittelmeers.",
+"snorkelling cove": "Bucht zum Schnorcheln",
+"long white beach · 8 min": "langer weißer Strand · 8 Min.",
+"turquoise bays · 10 min": "türkisblaue Buchten · 10 Min.",
+"12 min": "12 Min.",
+"15 min": "15 Min.",
+"boutiques, cafés and evening stroll": "Boutiquen, Cafés und Abendbummel",
+"full-day boat trip from the marina": "ganztägiger Bootsausflug ab dem Hafen",
+"along the Costa Smeralda": "entlang der Costa Smeralda",
+"Michelin star · fusion": "Michelin-Stern · Fusion",
+"Japanese, marina views": "japanisch, Blick auf den Hafen",
+"Italian": "italienisch",
+"Sardinian, book ahead": "sardisch, bitte reservieren",
+"seafood by the water": "Fisch und Meeresfrüchte am Wasser",
+"sunset beach club": "Beach Club zum Sonnenuntergang",
+"aperitivo with a view": "Aperitivo mit Aussicht",
+"An elegant seaside village with a piazzetta, marina and quiet coves, 15 km from Olbia.": "Ein elegantes Dorf am Meer mit Piazzetta, Hafen und ruhigen Buchten, 15 km von Olbia.",
+"in the village": "im Dorf",
+"5 min": "5 Min.",
+"shallow water, good for children": "flaches Wasser, gut für Kinder",
+"stroll and aperitivo": "Bummeln und Aperitivo",
+"wooden sculptures": "Holzskulpturen",
+"boat trip": "Bootsausflug",
+"An old fishing village on Sardinia’s north-west tip, facing Asinara island, home to La Pelosa, one of the finest beaches in the Mediterranean.": "Ein altes Fischerdorf an der Nordwestspitze Sardiniens, gegenüber der Insel Asinara, mit La Pelosa, einem der schönsten Strände des Mittelmeers.",
+"shallow turquoise water. In summer entry is by booking only and a mat under the towel is required": "flaches türkisblaues Wasser. Im Sommer Zutritt nur mit Reservierung, eine Matte unter dem Handtuch ist Pflicht",
+"next to La Pelosa, smaller": "neben La Pelosa, kleiner",
+"long beach near the village": "langer Strand in der Nähe des Dorfes",
+"dunes and crystal water, 5 km from the village": "Dünen und kristallklares Wasser, 5 km vom Dorf",
+"boat trip from Stintino harbour: white donkeys and empty beaches": "Bootsausflug ab dem Hafen von Stintino: weiße Esel und menschenleere Strände",
+"evening stroll and fresh fish": "Abendbummel und frischer Fisch",
+"the history of tuna fishing": "die Geschichte des Thunfischfangs",
+"Book La Pelosa": "La Pelosa reservieren",
+"Whole village": "Ganzes Dorf",
+"by 8 am": "bis 8 Uhr",
+"on collection day": "am Abholtag",
+"Use only the town’s bins and keep them away from wind and animals.": "Benutzen Sie nur die Tonnen der Gemeinde und schützen Sie sie vor Wind und Tieren.",
+"On the north-east coast beneath Monte Albo: miles of white beaches and pinewoods between La Caletta, Santa Lucia and Capo Comino.": "An der Nordostküste unterhalb des Monte Albo: kilometerlange weiße Strände und Pinienwälder zwischen La Caletta, Santa Lucia und Capo Comino.",
+"long beach by the marina": "langer Strand am Jachthafen",
+"pinewood, tower and shallow water": "Pinienwald, Turm und flaches Wasser",
+"white dunes and turquoise sea": "weiße Dünen und türkisblaues Meer",
+"red rocks and pale sand": "rote Felsen und heller Sand",
+"one of the finest on the coast, dirt road": "einer der schönsten der Küste, Schotterstraße",
+"hiking with sea views": "Wandern mit Meerblick",
+"stroll, ice cream and boat trips": "Bummeln, Eis und Bootsausflüge",
+"medieval village with castle, 15 min": "mittelalterliches Dorf mit Burg, 15 Min.",
+"Siniscola, La Caletta, Santa Lucia": "Siniscola, La Caletta, Santa Lucia",
+"10 pm – 5 am": "22 – 5 Uhr",
+"the evening before collection": "am Abend vor der Abholung",
+"General waste only in semi-transparent bags, never black bags.": "Restmüll nur in halbdurchsichtigen Säcken, niemals in schwarzen Säcken.",
+"The Gulf of Orosei: white-pebble coves, nature reserves and the clearest water on Sardinia’s east coast.": "Der Golf von Orosei: Buchten mit weißen Kieseln, Naturschutzgebiete und das klarste Wasser an Sardiniens Ostküste.",
+"sheltered bay, great for families": "geschützte Bucht, ideal für Familien",
+"pinewood and golden sand": "Pinienwald und goldener Sand",
+"protected reserve, limited entry in summer": "Naturschutzgebiet, im Sommer begrenzter Zutritt",
+"long quiet beach near the town": "langer ruhiger Strand nahe der Stadt",
+"miles of sand at the Cedrino river mouth": "kilometerlanger Sand an der Mündung des Cedrino",
+"Cala Luna and the sea caves, from Orosei and Cala Gonone": "Cala Luna und die Meeresgrotten, ab Orosei und Cala Gonone",
+"stone churches and squares": "Steinkirchen und Plätze",
+"cave with one of Europe’s tallest stalagmites, 20 min": "Höhle mit einem der höchsten Stalagmiten Europas, 20 Min.",
+"Collection runs every day of the year except Christmas, New Year’s Day and Easter Monday. No black bags for general waste or plastic.": "Die Abholung erfolgt an jedem Tag des Jahres außer an Weihnachten, Neujahr und Ostermontag. Keine schwarzen Säcke für Restmüll oder Plastik.",
+"Cala Liberotto: open 1 June to 15 September, 8 am–12 noon. Sas Mancas (Orosei): every day 8 am–12 noon.": "Cala Liberotto: geöffnet vom 1. Juni bis 15. September, 8–12 Uhr. Sas Mancas (Orosei): täglich 8–12 Uhr.",
+"Marina di Sorso on the Gulf of Asinara: a long fine-sand beach backed by pinewoods, between Platamona and Castelsardo.": "Marina di Sorso am Golf von Asinara: ein langer Feinsandstrand mit Pinienwäldern dahinter, zwischen Platamona und Castelsardo.",
+"fine sand and shallow water": "feiner Sand und flaches Wasser",
+"miles of beach with beach clubs": "kilometerlanger Strand mit Beach Clubs",
+"free and quieter beach": "freier und ruhigerer Strand",
+"coves between the rocks, 15 min": "Buchten zwischen den Felsen, 15 Min.",
+"medieval seaside village and woven baskets, 15 min": "mittelalterliches Dorf am Meer und geflochtene Körbe, 15 Min.",
+"old town and local wines (Moscato and Cannonau)": "Altstadt und lokale Weine (Moscato und Cannonau)",
+"Sardinia’s second city, 20 min": "Sardiniens zweitgrößte Stadt, 20 Min.",
+"Sorso and Marina di Sorso": "Sorso und Marina di Sorso",
+"6 pm – 6 am": "18 – 6 Uhr",
+"Put the bins on the public road in front of the house and bring them back in after collection.": "Stellen Sie die Tonnen an die öffentliche Straße vor dem Haus und holen Sie sie nach der Abholung wieder herein.",
+"Red granite cliffs over crystal-clear water on the north coast between Isola Rossa and Santa Teresa: wild nature and hidden coves.": "Rote Granitfelsen über kristallklarem Wasser an der Nordküste zwischen Isola Rossa und Santa Teresa: wilde Natur und versteckte Buchten.",
+"the iconic beach among red rocks. About 15 minutes on foot": "der berühmte Strand zwischen roten Felsen. Etwa 15 Minuten zu Fuß",
+"sandy cove between the rocks": "Sandbucht zwischen den Felsen",
+"Longaroni beach and small harbour, 15 min": "Strand Longaroni und kleiner Hafen, 15 Min.",
+"dunes and crystal water, 20 min": "Dünen und kristallklares Wasser, 20 Min.",
+"fishing village, tower and boat trips": "Fischerdorf, Turm und Bootsausflüge",
+"some of the best snorkelling in north Sardinia": "einige der besten Schnorchelplätze im Norden Sardiniens",
+"medieval village, 40 min": "mittelalterliches Dorf, 40 Min.",
+"Costa Paradiso belongs to the town of Trinità d’Agultu e Vignola: your host will explain days and collection points at check-in.": "Costa Paradiso gehört zur Gemeinde Trinità d’Agultu e Vignola: Ihr Gastgeber erklärt Ihnen beim Check-in die Abholtage und Sammelstellen.",
+"Antonietta’s tips are coming soon. Meanwhile just ask her: she knows the best places.": "Antoniettas Tipps folgen in Kürze. Fragen Sie sie in der Zwischenzeit einfach: Sie kennt die besten Orte.",
+"Winner of Alessandro Borghese’s 4 Ristoranti · in the Michelin Guide": "Gewinner von Alessandro Borgheses 4 Ristoranti · im Guide Michelin"
+};
+ZT.fr={"At check-in Antonietta will show you the nearest supermarket.":"Au check-in, Antonietta vous indiquera le supermarché le plus proche.",
+ "A Catalan town by the sea, with its ramparts, old town and white sand beaches a few minutes away.":"Une ville catalane au bord de la mer, avec ses remparts, sa vieille ville et ses plages de sable blanc à quelques minutes.",
+ "in town":"en ville",
+ "pinewood and dunes · 5 min":"pinède et dunes · 5 min",
+ "turquoise water · 15 min":"eau turquoise · 15 min",
+ "Porto Conte bay · 20 min":"baie de Porto Conte · 20 min",
+ "one of Italy’s finest · 60 min":"l’une des plus belles d’Italie · 60 min",
+ "20 min by car, or by boat from the harbour":"20 min en voiture, ou en bateau depuis le port",
+ "walks and cycling in nature. The park’s app has tickets, directions and everything you can do there":"balades à pied et à vélo dans la nature. L’application du parc propose billets, itinéraires et toutes les activités possibles",
+ "Get the app":"Télécharger l’application",
+ "sunset and aperitivo by the sea":"coucher de soleil et apéritif au bord de la mer",
+ "from Banchina Giuseppe Pezzi":"depuis la Banchina Giuseppe Pezzi",
+ "town taxi and airport rides":"taxi en ville et trajets vers l’aéroport",
+ "private transfer for up to 8 people":"transfert privé jusqu’à 8 personnes",
+ "The heart of the Costa Smeralda: superyacht marina, the Piazzetta and some of the Mediterranean’s most famous beaches.":"Le cœur de la Costa Smeralda : marina des superyachts, la Piazzetta et certaines des plages les plus célèbres de la Méditerranée.",
+ "snorkelling cove":"crique idéale pour le snorkeling",
+ "long white beach · 8 min":"longue plage blanche · 8 min",
+ "turquoise bays · 10 min":"baies turquoise · 10 min",
+ "12 min":"12 min",
+ "15 min":"15 min",
+ "boutiques, cafés and evening stroll":"boutiques, cafés et promenade du soir",
+ "full-day boat trip from the marina":"excursion en bateau à la journée depuis la marina",
+ "along the Costa Smeralda":"le long de la Costa Smeralda",
+ "Michelin star · fusion":"étoile Michelin · fusion",
+ "Japanese, marina views":"japonais, vue sur la marina",
+ "Italian":"italien",
+ "Sardinian, book ahead":"sarde, réservation conseillée",
+ "seafood by the water":"poisson et fruits de mer au bord de l’eau",
+ "sunset beach club":"club de plage au coucher du soleil",
+ "aperitivo with a view":"apéritif avec vue",
+ "An elegant seaside village with a piazzetta, marina and quiet coves, 15 km from Olbia.":"Un élégant village balnéaire avec sa piazzetta, sa marina et ses criques tranquilles, à 15 km d’Olbia.",
+ "in the village":"dans le village",
+ "5 min":"5 min",
+ "shallow water, good for children":"eau peu profonde, idéale pour les enfants",
+ "stroll and aperitivo":"promenade et apéritif",
+ "wooden sculptures":"sculptures en bois",
+ "boat trip":"excursion en bateau",
+ "An old fishing village on Sardinia’s north-west tip, facing Asinara island, home to La Pelosa, one of the finest beaches in the Mediterranean.":"Un ancien village de pêcheurs à la pointe nord-ouest de la Sardaigne, face à l’île d’Asinara, où se trouve La Pelosa, l’une des plus belles plages de la Méditerranée.",
+ "shallow turquoise water. In summer entry is by booking only and a mat under the towel is required":"eau turquoise peu profonde. En été, l’accès se fait uniquement sur réservation et une natte sous la serviette est obligatoire",
+ "next to La Pelosa, smaller":"à côté de La Pelosa, plus petite",
+ "long beach near the village":"longue plage près du village",
+ "dunes and crystal water, 5 km from the village":"dunes et eau cristalline, à 5 km du village",
+ "boat trip from Stintino harbour: white donkeys and empty beaches":"excursion en bateau depuis le port de Stintino : ânes blancs et plages désertes",
+ "evening stroll and fresh fish":"promenade du soir et poisson frais",
+ "the history of tuna fishing":"l’histoire de la pêche au thon",
+ "Book La Pelosa":"Réserver La Pelosa",
+ "Whole village":"Tout le village",
+ "by 8 am":"avant 8h",
+ "on collection day":"le jour de la collecte",
+ "Use only the town’s bins and keep them away from wind and animals.":"Utilisez uniquement les bacs de la commune et protégez-les du vent et des animaux.",
+ "On the north-east coast beneath Monte Albo: miles of white beaches and pinewoods between La Caletta, Santa Lucia and Capo Comino.":"Sur la côte nord-est, au pied du Monte Albo : des kilomètres de plages blanches et de pinèdes entre La Caletta, Santa Lucia et Capo Comino.",
+ "long beach by the marina":"longue plage près de la marina",
+ "pinewood, tower and shallow water":"pinède, tour et eau peu profonde",
+ "white dunes and turquoise sea":"dunes blanches et mer turquoise",
+ "red rocks and pale sand":"rochers rouges et sable clair",
+ "one of the finest on the coast, dirt road":"l’une des plus belles de la côte, piste en terre",
+ "hiking with sea views":"randonnée avec vue sur la mer",
+ "stroll, ice cream and boat trips":"promenade, glaces et excursions en bateau",
+ "medieval village with castle, 15 min":"village médiéval avec château, 15 min",
+ "Siniscola, La Caletta, Santa Lucia":"Siniscola, La Caletta, Santa Lucia",
+ "10 pm – 5 am":"22h – 5h",
+ "the evening before collection":"la veille de la collecte",
+ "General waste only in semi-transparent bags, never black bags.":"Ordures ménagères uniquement dans des sacs semi-transparents, jamais de sacs noirs.",
+ "The Gulf of Orosei: white-pebble coves, nature reserves and the clearest water on Sardinia’s east coast.":"Le golfe d’Orosei : criques de galets blancs, réserves naturelles et l’eau la plus limpide de la côte est de la Sardaigne.",
+ "sheltered bay, great for families":"baie abritée, parfaite pour les familles",
+ "pinewood and golden sand":"pinède et sable doré",
+ "protected reserve, limited entry in summer":"réserve protégée, accès limité en été",
+ "long quiet beach near the town":"longue plage tranquille près de la ville",
+ "miles of sand at the Cedrino river mouth":"des kilomètres de sable à l’embouchure du fleuve Cedrino",
+ "Cala Luna and the sea caves, from Orosei and Cala Gonone":"Cala Luna et les grottes marines, depuis Orosei et Cala Gonone",
+ "stone churches and squares":"églises en pierre et places",
+ "cave with one of Europe’s tallest stalagmites, 20 min":"grotte avec l’une des plus hautes stalagmites d’Europe, 20 min",
+ "Collection runs every day of the year except Christmas, New Year’s Day and Easter Monday. No black bags for general waste or plastic.":"La collecte a lieu tous les jours de l’année, sauf à Noël, au jour de l’An et le lundi de Pâques. Pas de sacs noirs pour les ordures ménagères ni pour le plastique.",
+ "Cala Liberotto: open 1 June to 15 September, 8 am–12 noon. Sas Mancas (Orosei): every day 8 am–12 noon.":"Cala Liberotto : ouvert du 1er juin au 15 septembre, 8h–12h. Sas Mancas (Orosei) : tous les jours 8h–12h.",
+ "Marina di Sorso on the Gulf of Asinara: a long fine-sand beach backed by pinewoods, between Platamona and Castelsardo.":"Marina di Sorso, sur le golfe de l’Asinara : une longue plage de sable fin bordée de pinèdes, entre Platamona et Castelsardo.",
+ "fine sand and shallow water":"sable fin et eau peu profonde",
+ "miles of beach with beach clubs":"des kilomètres de plage avec des clubs de plage",
+ "free and quieter beach":"plage libre et plus tranquille",
+ "coves between the rocks, 15 min":"criques entre les rochers, 15 min",
+ "medieval seaside village and woven baskets, 15 min":"village médiéval en bord de mer et paniers tressés, 15 min",
+ "old town and local wines (Moscato and Cannonau)":"vieille ville et vins locaux (Moscato et Cannonau)",
+ "Sardinia’s second city, 20 min":"deuxième ville de Sardaigne, 20 min",
+ "Sorso and Marina di Sorso":"Sorso et Marina di Sorso",
+ "6 pm – 6 am":"18h – 6h",
+ "Put the bins on the public road in front of the house and bring them back in after collection.":"Sortez les bacs sur la voie publique devant la maison et rentrez-les après la collecte.",
+ "Red granite cliffs over crystal-clear water on the north coast between Isola Rossa and Santa Teresa: wild nature and hidden coves.":"Des falaises de granit rouge au-dessus d’une eau cristalline, sur la côte nord entre Isola Rossa et Santa Teresa : nature sauvage et criques cachées.",
+ "the iconic beach among red rocks. About 15 minutes on foot":"la plage emblématique au milieu des rochers rouges. Environ 15 minutes à pied",
+ "sandy cove between the rocks":"crique de sable entre les rochers",
+ "Longaroni beach and small harbour, 15 min":"plage de Longaroni et petit port, 15 min",
+ "dunes and crystal water, 20 min":"dunes et eau cristalline, 20 min",
+ "fishing village, tower and boat trips":"village de pêcheurs, tour et excursions en bateau",
+ "some of the best snorkelling in north Sardinia":"parmi les meilleurs spots de snorkeling du nord de la Sardaigne",
+ "medieval village, 40 min":"village médiéval, 40 min",
+ "Costa Paradiso belongs to the town of Trinità d’Agultu e Vignola: your host will explain days and collection points at check-in.":"Costa Paradiso fait partie de la commune de Trinità d’Agultu e Vignola : votre hôte vous expliquera les jours et les points de collecte à l’arrivée.",
+ "Antonietta’s tips are coming soon. Meanwhile just ask her: she knows the best places.":"Les conseils d’Antonietta arrivent bientôt. En attendant, demandez-lui : elle connaît les meilleures adresses.",
+ "Winner of Alessandro Borghese’s 4 Ristoranti · in the Michelin Guide":"Gagnant de l’émission 4 Ristoranti d’Alessandro Borghese · au Guide Michelin"
+};
+ZT.es={"At check-in Antonietta will show you the nearest supermarket.":"En el check-in, Antonietta os indicará el supermercado más cercano.",
+ "A Catalan town by the sea, with its ramparts, old town and white sand beaches a few minutes away.": "Una ciudad catalana junto al mar, con sus murallas, su casco antiguo y playas de arena blanca a pocos minutos.",
+ "in town": "en la ciudad",
+ "pinewood and dunes · 5 min": "pinar y dunas · 5 min",
+ "turquoise water · 15 min": "agua turquesa · 15 min",
+ "Porto Conte bay · 20 min": "bahía de Porto Conte · 20 min",
+ "one of Italy’s finest · 60 min": "una de las más bonitas de Italia · 60 min",
+ "20 min by car, or by boat from the harbour": "20 min en coche, o en barco desde el puerto",
+ "walks and cycling in nature. The park’s app has tickets, directions and everything you can do there": "paseos y bici en plena naturaleza. La app del parque tiene entradas, indicaciones y todo lo que se puede hacer allí",
+ "Get the app": "Descargad la app",
+ "sunset and aperitivo by the sea": "atardecer y aperitivo junto al mar",
+ "from Banchina Giuseppe Pezzi": "desde Banchina Giuseppe Pezzi",
+ "town taxi and airport rides": "taxi en la ciudad y traslados al aeropuerto",
+ "private transfer for up to 8 people": "traslado privado hasta 8 personas",
+ "The heart of the Costa Smeralda: superyacht marina, the Piazzetta and some of the Mediterranean’s most famous beaches.": "El corazón de la Costa Smeralda: puerto de superyates, la Piazzetta y algunas de las playas más famosas del Mediterráneo.",
+ "snorkelling cove": "cala para hacer snorkel",
+ "long white beach · 8 min": "larga playa blanca · 8 min",
+ "turquoise bays · 10 min": "calas turquesa · 10 min",
+ "12 min": "12 min",
+ "15 min": "15 min",
+ "boutiques, cafés and evening stroll": "boutiques, cafés y paseo al atardecer",
+ "full-day boat trip from the marina": "excursión en barco de día completo desde el puerto",
+ "along the Costa Smeralda": "a lo largo de la Costa Smeralda",
+ "Michelin star · fusion": "estrella Michelin · fusión",
+ "Japanese, marina views": "japonés, con vistas al puerto",
+ "Italian": "italiano",
+ "Sardinian, book ahead": "sardo, mejor reservar",
+ "seafood by the water": "pescado y marisco junto al agua",
+ "sunset beach club": "beach club al atardecer",
+ "aperitivo with a view": "aperitivo con vistas",
+ "An elegant seaside village with a piazzetta, marina and quiet coves, 15 km from Olbia.": "Un elegante pueblo costero con piazzetta, puerto deportivo y calas tranquilas, a 15 km de Olbia.",
+ "in the village": "en el pueblo",
+ "5 min": "5 min",
+ "shallow water, good for children": "agua poco profunda, ideal para niños",
+ "stroll and aperitivo": "paseo y aperitivo",
+ "wooden sculptures": "esculturas de madera",
+ "boat trip": "excursión en barco",
+ "An old fishing village on Sardinia’s north-west tip, facing Asinara island, home to La Pelosa, one of the finest beaches in the Mediterranean.": "Un antiguo pueblo de pescadores en el extremo noroeste de Cerdeña, frente a la isla de Asinara, donde está La Pelosa, una de las playas más bonitas del Mediterráneo.",
+ "shallow turquoise water. In summer entry is by booking only and a mat under the towel is required": "agua turquesa y poco profunda. En verano se entra solo con reserva y es obligatorio poner una esterilla bajo la toalla",
+ "next to La Pelosa, smaller": "junto a La Pelosa, más pequeña",
+ "long beach near the village": "larga playa cerca del pueblo",
+ "dunes and crystal water, 5 km from the village": "dunas y agua cristalina, a 5 km del pueblo",
+ "boat trip from Stintino harbour: white donkeys and empty beaches": "excursión en barco desde el puerto de Stintino: burros blancos y playas desiertas",
+ "evening stroll and fresh fish": "paseo al atardecer y pescado fresco",
+ "the history of tuna fishing": "la historia de la pesca del atún",
+ "Book La Pelosa": "Reservad La Pelosa",
+ "Whole village": "Todo el pueblo",
+ "by 8 am": "antes de las 8:00",
+ "on collection day": "el día de la recogida",
+ "Use only the town’s bins and keep them away from wind and animals.": "Usad solo los cubos del ayuntamiento y mantenedlos protegidos del viento y de los animales.",
+ "On the north-east coast beneath Monte Albo: miles of white beaches and pinewoods between La Caletta, Santa Lucia and Capo Comino.": "En la costa noreste, a los pies del Monte Albo: kilómetros de playas blancas y pinares entre La Caletta, Santa Lucia y Capo Comino.",
+ "long beach by the marina": "larga playa junto al puerto deportivo",
+ "pinewood, tower and shallow water": "pinar, torre y agua poco profunda",
+ "white dunes and turquoise sea": "dunas blancas y mar turquesa",
+ "red rocks and pale sand": "rocas rojas y arena clara",
+ "one of the finest on the coast, dirt road": "una de las más bonitas de la costa, camino de tierra",
+ "hiking with sea views": "senderismo con vistas al mar",
+ "stroll, ice cream and boat trips": "paseo, helado y excursiones en barco",
+ "medieval village with castle, 15 min": "pueblo medieval con castillo, 15 min",
+ "Siniscola, La Caletta, Santa Lucia": "Siniscola, La Caletta, Santa Lucia",
+ "10 pm – 5 am": "22:00 – 5:00",
+ "the evening before collection": "la noche antes de la recogida",
+ "General waste only in semi-transparent bags, never black bags.": "El resto solo en bolsas semitransparentes, nunca en bolsas negras.",
+ "The Gulf of Orosei: white-pebble coves, nature reserves and the clearest water on Sardinia’s east coast.": "El golfo de Orosei: calas de guijarros blancos, reservas naturales y el agua más cristalina de la costa este de Cerdeña.",
+ "sheltered bay, great for families": "bahía resguardada, ideal para familias",
+ "pinewood and golden sand": "pinar y arena dorada",
+ "protected reserve, limited entry in summer": "reserva protegida, acceso limitado en verano",
+ "long quiet beach near the town": "larga playa tranquila cerca del pueblo",
+ "miles of sand at the Cedrino river mouth": "kilómetros de arena en la desembocadura del río Cedrino",
+ "Cala Luna and the sea caves, from Orosei and Cala Gonone": "Cala Luna y las cuevas marinas, desde Orosei y Cala Gonone",
+ "stone churches and squares": "iglesias y plazas de piedra",
+ "cave with one of Europe’s tallest stalagmites, 20 min": "cueva con una de las estalagmitas más altas de Europa, 20 min",
+ "Collection runs every day of the year except Christmas, New Year’s Day and Easter Monday. No black bags for general waste or plastic.": "La recogida se hace todos los días del año excepto Navidad, Año Nuevo y el Lunes de Pascua. Nada de bolsas negras para el resto ni para el plástico.",
+ "Cala Liberotto: open 1 June to 15 September, 8 am–12 noon. Sas Mancas (Orosei): every day 8 am–12 noon.": "Cala Liberotto: abierto del 1 de junio al 15 de septiembre, de 8:00 a 12:00. Sas Mancas (Orosei): todos los días de 8:00 a 12:00.",
+ "Marina di Sorso on the Gulf of Asinara: a long fine-sand beach backed by pinewoods, between Platamona and Castelsardo.": "Marina di Sorso, en el golfo de Asinara: una larga playa de arena fina rodeada de pinares, entre Platamona y Castelsardo.",
+ "fine sand and shallow water": "arena fina y agua poco profunda",
+ "miles of beach with beach clubs": "kilómetros de playa con beach clubs",
+ "free and quieter beach": "playa libre y más tranquila",
+ "coves between the rocks, 15 min": "calas entre las rocas, 15 min",
+ "medieval seaside village and woven baskets, 15 min": "pueblo medieval junto al mar y cestería tradicional, 15 min",
+ "old town and local wines (Moscato and Cannonau)": "casco antiguo y vinos locales (Moscato y Cannonau)",
+ "Sardinia’s second city, 20 min": "la segunda ciudad de Cerdeña, 20 min",
+ "Sorso and Marina di Sorso": "Sorso y Marina di Sorso",
+ "6 pm – 6 am": "18:00 – 6:00",
+ "Put the bins on the public road in front of the house and bring them back in after collection.": "Sacad los cubos a la vía pública delante de la casa y volved a meterlos después de la recogida.",
+ "Red granite cliffs over crystal-clear water on the north coast between Isola Rossa and Santa Teresa: wild nature and hidden coves.": "Acantilados de granito rojo sobre aguas cristalinas en la costa norte, entre Isola Rossa y Santa Teresa: naturaleza salvaje y calas escondidas.",
+ "the iconic beach among red rocks. About 15 minutes on foot": "la playa icónica entre rocas rojas. Unos 15 minutos a pie",
+ "sandy cove between the rocks": "cala de arena entre las rocas",
+ "Longaroni beach and small harbour, 15 min": "playa de Longaroni y pequeño puerto, 15 min",
+ "dunes and crystal water, 20 min": "dunas y agua cristalina, 20 min",
+ "fishing village, tower and boat trips": "pueblo de pescadores, torre y excursiones en barco",
+ "some of the best snorkelling in north Sardinia": "uno de los mejores sitios para hacer snorkel del norte de Cerdeña",
+ "medieval village, 40 min": "pueblo medieval, 40 min",
+ "Costa Paradiso belongs to the town of Trinità d’Agultu e Vignola: your host will explain days and collection points at check-in.": "Costa Paradiso pertenece al municipio de Trinità d’Agultu e Vignola: vuestro anfitrión os explicará en el check-in los días y los puntos de recogida.",
+ "Antonietta’s tips are coming soon. Meanwhile just ask her: she knows the best places.": "Los consejos de Antonietta llegarán pronto. Mientras tanto, preguntadle: conoce los mejores sitios.",
+ "Winner of Alessandro Borghese’s 4 Ristoranti · in the Michelin Guide": "Ganador de 4 Ristoranti de Alessandro Borghese · en la Guía Michelin"
+};
+ZT.pl={"At check-in Antonietta will show you the nearest supermarket.":"Przy zameldowaniu Antonietta pokaże Wam najbliższy supermarket.",
+ "A Catalan town by the sea, with its ramparts, old town and white sand beaches a few minutes away.": "Katalońskie miasteczko nad morzem, z murami obronnymi, starym miastem i plażami z białym piaskiem kilka minut stąd.",
+ "in town": "w mieście",
+ "pinewood and dunes · 5 min": "las sosnowy i wydmy · 5 min",
+ "turquoise water · 15 min": "turkusowa woda · 15 min",
+ "Porto Conte bay · 20 min": "zatoka Porto Conte · 20 min",
+ "one of Italy’s finest · 60 min": "jedna z najpiękniejszych we Włoszech · 60 min",
+ "20 min by car, or by boat from the harbour": "20 min samochodem lub łodzią z portu",
+ "walks and cycling in nature. The park’s app has tickets, directions and everything you can do there": "spacery i rower na łonie natury. W aplikacji parku są bilety, wskazówki dojazdu i wszystko, co można tam robić",
+ "Get the app": "Pobierz aplikację",
+ "sunset and aperitivo by the sea": "zachód słońca i aperitivo nad morzem",
+ "from Banchina Giuseppe Pezzi": "z Banchina Giuseppe Pezzi",
+ "town taxi and airport rides": "taksówki w mieście i kursy na lotnisko",
+ "private transfer for up to 8 people": "prywatny transfer do 8 osób",
+ "The heart of the Costa Smeralda: superyacht marina, the Piazzetta and some of the Mediterranean’s most famous beaches.": "Serce Costa Smeralda: marina dla superjachtów, Piazzetta i jedne z najsłynniejszych plaż Morza Śródziemnego.",
+ "snorkelling cove": "zatoczka do snorkelingu",
+ "long white beach · 8 min": "długa biała plaża · 8 min",
+ "turquoise bays · 10 min": "turkusowe zatoki · 10 min",
+ "12 min": "12 min",
+ "15 min": "15 min",
+ "boutiques, cafés and evening stroll": "butiki, kawiarnie i wieczorny spacer",
+ "full-day boat trip from the marina": "całodniowa wycieczka łodzią z mariny",
+ "along the Costa Smeralda": "wzdłuż Costa Smeralda",
+ "Michelin star · fusion": "gwiazdka Michelin · fusion",
+ "Japanese, marina views": "kuchnia japońska, widok na marinę",
+ "Italian": "kuchnia włoska",
+ "Sardinian, book ahead": "kuchnia sardyńska, rezerwacja wskazana",
+ "seafood by the water": "owoce morza nad wodą",
+ "sunset beach club": "klub plażowy o zachodzie słońca",
+ "aperitivo with a view": "aperitivo z widokiem",
+ "An elegant seaside village with a piazzetta, marina and quiet coves, 15 km from Olbia.": "Elegancka nadmorska miejscowość z piazzettą, mariną i spokojnymi zatoczkami, 15 km od Olbii.",
+ "in the village": "w miejscowości",
+ "5 min": "5 min",
+ "shallow water, good for children": "płytka woda, dobra dla dzieci",
+ "stroll and aperitivo": "spacer i aperitivo",
+ "wooden sculptures": "drewniane rzeźby",
+ "boat trip": "wycieczka łodzią",
+ "An old fishing village on Sardinia’s north-west tip, facing Asinara island, home to La Pelosa, one of the finest beaches in the Mediterranean.": "Dawna wioska rybacka na północno-zachodnim krańcu Sardynii, naprzeciw wyspy Asinara, gdzie leży La Pelosa, jedna z najpiękniejszych plaż Morza Śródziemnego.",
+ "shallow turquoise water. In summer entry is by booking only and a mat under the towel is required": "płytka turkusowa woda. Latem wstęp tylko po rezerwacji, a pod ręcznik obowiązkowa jest mata",
+ "next to La Pelosa, smaller": "obok La Pelosa, mniejsza",
+ "long beach near the village": "długa plaża niedaleko miejscowości",
+ "dunes and crystal water, 5 km from the village": "wydmy i krystaliczna woda, 5 km od miejscowości",
+ "boat trip from Stintino harbour: white donkeys and empty beaches": "wycieczka łodzią z portu w Stintino: białe osiołki i puste plaże",
+ "evening stroll and fresh fish": "wieczorny spacer i świeże ryby",
+ "the history of tuna fishing": "historia połowów tuńczyka",
+ "Book La Pelosa": "Zarezerwuj La Pelosa",
+ "Whole village": "Cała miejscowość",
+ "by 8 am": "do 8:00",
+ "on collection day": "w dniu odbioru",
+ "Use only the town’s bins and keep them away from wind and animals.": "Używajcie tylko pojemników gminy i chrońcie je przed wiatrem i zwierzętami.",
+ "On the north-east coast beneath Monte Albo: miles of white beaches and pinewoods between La Caletta, Santa Lucia and Capo Comino.": "Na północno-wschodnim wybrzeżu u stóp Monte Albo: kilometry białych plaż i lasów sosnowych między La Caletta, Santa Lucia i Capo Comino.",
+ "long beach by the marina": "długa plaża przy marinie",
+ "pinewood, tower and shallow water": "las sosnowy, wieża i płytka woda",
+ "white dunes and turquoise sea": "białe wydmy i turkusowe morze",
+ "red rocks and pale sand": "czerwone skały i jasny piasek",
+ "one of the finest on the coast, dirt road": "jedna z najpiękniejszych na wybrzeżu, droga gruntowa",
+ "hiking with sea views": "wędrówki z widokiem na morze",
+ "stroll, ice cream and boat trips": "spacer, lody i rejsy łodzią",
+ "medieval village with castle, 15 min": "średniowieczna wioska z zamkiem, 15 min",
+ "Siniscola, La Caletta, Santa Lucia": "Siniscola, La Caletta, Santa Lucia",
+ "10 pm – 5 am": "22:00 – 5:00",
+ "the evening before collection": "wieczorem przed dniem odbioru",
+ "General waste only in semi-transparent bags, never black bags.": "Odpady zmieszane tylko w półprzezroczystych workach, nigdy w czarnych.",
+ "The Gulf of Orosei: white-pebble coves, nature reserves and the clearest water on Sardinia’s east coast.": "Zatoka Orosei: zatoczki z białymi kamykami, rezerwaty przyrody i najczystsza woda na wschodnim wybrzeżu Sardynii.",
+ "sheltered bay, great for families": "osłonięta zatoka, świetna dla rodzin",
+ "pinewood and golden sand": "las sosnowy i złoty piasek",
+ "protected reserve, limited entry in summer": "rezerwat przyrody, latem ograniczony wstęp",
+ "long quiet beach near the town": "długa, spokojna plaża niedaleko miasteczka",
+ "miles of sand at the Cedrino river mouth": "kilometry piasku przy ujściu rzeki Cedrino",
+ "Cala Luna and the sea caves, from Orosei and Cala Gonone": "Cala Luna i morskie jaskinie, z Orosei i Cala Gonone",
+ "stone churches and squares": "kamienne kościoły i place",
+ "cave with one of Europe’s tallest stalagmites, 20 min": "jaskinia z jednym z najwyższych stalagmitów w Europie, 20 min",
+ "Collection runs every day of the year except Christmas, New Year’s Day and Easter Monday. No black bags for general waste or plastic.": "Odbiór odbywa się codziennie przez cały rok z wyjątkiem Bożego Narodzenia, Nowego Roku i Poniedziałku Wielkanocnego. Żadnych czarnych worków na odpady zmieszane ani plastik.",
+ "Cala Liberotto: open 1 June to 15 September, 8 am–12 noon. Sas Mancas (Orosei): every day 8 am–12 noon.": "Cala Liberotto: czynne od 1 czerwca do 15 września, 8:00–12:00. Sas Mancas (Orosei): codziennie 8:00–12:00.",
+ "Marina di Sorso on the Gulf of Asinara: a long fine-sand beach backed by pinewoods, between Platamona and Castelsardo.": "Marina di Sorso nad Zatoką Asinara: długa plaża z drobnym piaskiem, otoczona lasem sosnowym, między Platamona a Castelsardo.",
+ "fine sand and shallow water": "drobny piasek i płytka woda",
+ "miles of beach with beach clubs": "kilometry plaży z klubami plażowymi",
+ "free and quieter beach": "bezpłatna i spokojniejsza plaża",
+ "coves between the rocks, 15 min": "zatoczki wśród skał, 15 min",
+ "medieval seaside village and woven baskets, 15 min": "średniowieczna nadmorska miejscowość i plecione kosze, 15 min",
+ "old town and local wines (Moscato and Cannonau)": "stare miasto i lokalne wina (Moscato i Cannonau)",
+ "Sardinia’s second city, 20 min": "drugie co do wielkości miasto Sardynii, 20 min",
+ "Sorso and Marina di Sorso": "Sorso i Marina di Sorso",
+ "6 pm – 6 am": "18:00 – 6:00",
+ "Put the bins on the public road in front of the house and bring them back in after collection.": "Wystawiajcie pojemniki na drogę publiczną przed domem i wstawiajcie je z powrotem po odbiorze.",
+ "Red granite cliffs over crystal-clear water on the north coast between Isola Rossa and Santa Teresa: wild nature and hidden coves.": "Klify z czerwonego granitu nad krystalicznie czystą wodą na północnym wybrzeżu między Isola Rossa a Santa Teresa: dzika przyroda i ukryte zatoczki.",
+ "the iconic beach among red rocks. About 15 minutes on foot": "kultowa plaża wśród czerwonych skał. Około 15 minut pieszo",
+ "sandy cove between the rocks": "piaszczysta zatoczka wśród skał",
+ "Longaroni beach and small harbour, 15 min": "plaża Longaroni i mały port, 15 min",
+ "dunes and crystal water, 20 min": "wydmy i krystaliczna woda, 20 min",
+ "fishing village, tower and boat trips": "wioska rybacka, wieża i rejsy łodzią",
+ "some of the best snorkelling in north Sardinia": "jeden z najlepszych spotów do snorkelingu na północy Sardynii",
+ "medieval village, 40 min": "średniowieczna wioska, 40 min",
+ "Costa Paradiso belongs to the town of Trinità d’Agultu e Vignola: your host will explain days and collection points at check-in.": "Costa Paradiso należy do gminy Trinità d’Agultu e Vignola: opiekun wyjaśni Wam dni i miejsca odbioru przy zameldowaniu.",
+ "Antonietta’s tips are coming soon. Meanwhile just ask her: she knows the best places.": "Wskazówki Antonietty pojawią się wkrótce. Do tego czasu po prostu ją zapytajcie: zna najlepsze miejsca.",
+ "Winner of Alessandro Borghese’s 4 Ristoranti · in the Michelin Guide": "Zwycięzca programu 4 Ristoranti Alessandra Borghese · w przewodniku Michelin"
+};
+const E=s=>(ZT[lang]&&ZT[lang][s])||s;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+
+const VIMG={'Riservato Beach Club':'v_riservato','Rafel Restaurant & Lounge':'v_rafel','Il Chiosco':'v_chiosco','Le Ninfe':'v_ninfe','Embarcadero':'v_embarcadero','J&B Le Bombarde Beach':'v_jb','Musciora':'v_musciora'};
+const VBADGE={'Musciora':{it:'Vincitore di 4 Ristoranti di Alessandro Borghese · nella Guida Michelin',en:'Winner of Alessandro Borghese’s 4 Ristoranti · in the Michelin Guide'}};
+function place(name,addr,phone,L,q){
+ const vi=zone==='aho'&&VIMG[name];
+ const vb=zone==='aho'&&VBADGE[name]?`<p class="badge">★ ${(lang==='it'?VBADGE[name].it:E(VBADGE[name].en))}</p>`:'';
+ return `<div class="card${vi?' pic':''}">${vi?`<img class="vimg" src="img/${vi}.jpg" alt="${esc(name)}" loading="lazy">`:''}<h4>${esc(name)}</h4>${vb}<p>${esc(addr)}</p><div class="btns">
+  <a class="btn ghost" href="${map(q||name+' '+(addr||'')+' '+Z[zone].name)}">${L.maps}</a>
+  ${phone?`<a class="btn ghost" href="${tel(phone)}">${esc(phone)}</a>`:''}</div></div>`;
+}
+function render(){
+ const L=T[lang]||T.en, k=T[lang]?lang:'en', z=Z[zone], zn=L.zone[zone];
+ z.name=zn;
+ document.documentElement.lang=lang;
+ $('h1').textContent=L.h1;$('hsub').textContent=L.hsub;$('zlabel').textContent=L.zlabel;
+ $('langs').innerHTML=LANGS.map(l=>`<button type="button" data-l="${l[0]}" aria-pressed="${l[0]===lang}" title="${l[2]}">${l[1]}</button>`).join('');
+ $('zones').innerHTML=Object.keys(Z).map(id=>`<button type="button" data-z="${id}" aria-pressed="${id===zone}">${L.zone[id]}</button>`).join('');
+ $('grid').innerHTML=MENU.map(m=>`<a href="#${m}"><span><svg viewBox="0 0 24 24" aria-hidden="true">${IC[m]}</svg></span><span>${L.menu[m]}</span></a>`).join('');
+ const lab=LANGS.find(l=>l[0]===lang)[2];
+ $('tr').innerHTML=T[lang]?'':`<p class="note">${lab}: translation coming soon. In the meantime the page is shown in English.</p>`;
+ const two=(a)=>k==='it'?a[1]:E(a[2]);
+ const list=(arr,title)=>arr?`<h3>${title}</h3><div class="cards">${arr.map(a=>`<div class="card"><h4>${esc(a[0])}</h4><p>${esc(two(a))}</p><div class="btns"><a class="btn ghost" href="${map(a[0]+' '+zn)}">${L.maps}</a>${a[3]?`<a class="btn" href="${a[3][2]}">${k==='it'?a[3][0]:E(a[3][1])}</a>`:''}</div></div>`).join('')}</div>`:'';
+ const draft=z.draft?`<p class="todo">${z.draft===2?L.draft2:L.draft}</p>`:'';
+ const hasAnto=z.team.length>0;
+ const zlinks=z.links?`<div class="btns">${z.links.map(l=>`<a class="btn" href="${l[2]}">${k==='it'?l[0]:E(l[1])}</a>`).join('')}</div>`:'';
+ const wz=z.waste;
+ const waste=zone==='aho'?L.rif_aho:!wz?L.rif_nord:`<h2>${L.rifT}</h2><p class="lead">${L.rifLead}</p>${wz.times.length?`<h3>${L.whenT}</h3><div class="times">${wz.times.map(t=>`<div>${esc(k==='it'?t[0]:E(t[1]))}<b>${esc(k==='it'?t[2]:E(t[3]))}</b>${esc(k==='it'?t[4]:E(t[5]))}</div>`).join('')}</div>`:''}<ul class="list"><li>${esc((k==='it'?wz.extra.it:E(wz.extra.en)))}</li>${L.rifCommon.map(x=>`<li>${x}</li>`).join('')}</ul><div class="warn">${L.rifDep}<div class="btns"><a class="btn ghost" href="${map(wz.eco)}">${esc(wz.eco.replace(/ (Stintino|Siniscola zona industriale|Orosei|Sorso Serra Niedda|Trinita d Agultu)$/,''))}</a>${wz.eco2?`<a class="btn ghost" href="${map(wz.eco2)}">Sas Mancas</a>`:''}</div>${wz.ecoNote?`<p style="margin:10px 0 0;font-size:15px">${esc((k==='it'?wz.ecoNote.it:E(wz.ecoNote.en)))}</p>`:''}</div>${wz.off?`<div class="btns"><a class="btn" href="${wz.off}">${L.rifOff}</a></div>`:''}`;
+ const eat=z.eat?`<h3>${L.eat}</h3><div class="cards">${z.eat.map(a=>a.length===4?place(a[0],two(a),a[3],L,a[0]+' '+zn):place(a[0],a[1],a[2],L,a[0]+' '+a[1]+' '+zn)).join('')}</div>`:'';
+ const bars=z.bars?`<h3>${L.bars}</h3><div class="cards">${z.bars.map(a=>a.length===3&&/^\+/.test(a[2])?place(a[0],a[1],a[2],L,a[0]+' '+a[1]+' '+zn):place(a[0],two(a),'',L,a[0]+' '+zn)).join('')}</div>`:'';
+ const shop=z.shop?`<div class="cards">${z.shop.map(a=>`<div class="card"><h4>${esc(a[0])}</h4><p>${esc(a[1])}<br>${esc(a[2])}</p><div class="btns"><a class="btn ghost" href="${map(a[0]+' '+a[1]+' '+zn)}">${L.maps}</a></div></div>`).join('')}</div>`:!hasAnto?`<p class="lead">${L.shopRef}</p>`:`<p class="lead">${k==='it'?'Antonietta vi indica al check-in il supermercato più vicino alla vostra casa.':E('At check-in Antonietta will show you the nearest supermarket.')}</p>`;
+ const move=z.move?`<h3>${L.moveT} · ${esc(zn)}</h3><div class="cards">${z.move.map(a=>{const ph=[].concat(a[1]);return `<div class="card"><h4>${esc(a[0])}</h4><p>${esc(two([0,a[2],a[3]]))}</p><div class="btns">${ph.map(n=>`<a class="btn ghost" href="${tel(n)}">${esc(n)}</a>`).join('')}${a[0].startsWith('Venanzio')?`<a class="btn wa" href="${wa(ph[0])}">WhatsApp</a>`:''}</div></div>`}).join('')}${z.bike?`<div class="card"><h4>${L.bikeT}</h4><p>${L.bikeP}</p><div class="btns"><a class="btn" href="${z.bike}">${L.bikeB}</a></div></div>`:''}</div>`:'';
+ const deliv=zone==='aho'?`<h3>${L.delT}</h3><div class="cards"><div class="card"><h4>Deliveroo</h4><p>${L.delP}</p><div class="btns"><a class="btn" href="https://deliveroo.it/">${L.delB}</a></div></div></div>`:'';
+ const local=z.local?`<h3>${L.local}</h3><div class="cards">${z.local.map(a=>place(a[0],a[1],a[2],L,a[0]+' '+a[1]+' '+zn)).join('')}</div>`:'';
+ const person=(p,role)=>`<div class="card"><h4>${esc(p[0])}</h4><p>${role} · ${esc(p[1])}</p><div class="btns"><a class="btn wa" href="${wa(p[1])}">WhatsApp</a><a class="btn ghost" href="${tel(p[1])}">${L.call}</a></div></div>`;
+ const nums=[['112',L.sosLabels[0]],['113',L.sosLabels[1]],['115',L.sosLabels[2]],['118',L.sosLabels[3]]];
+
+ $('main').innerHTML=`
+ <section id="assicurazione" class="ins"><div class="wrap">${L.ins}</div></section>
+ <section id="checkin"><div class="wrap">${L.checkin}</div></section>
+ <figure class="photo" style="background-image:url(img/caletta.jpg);margin:0"></figure>
+ <section id="arrivo" class="alt"><div class="wrap">${L.arrivo}${move}</div></section>
+ <section id="park"><div class="wrap">${L.park}</div></section>
+ <section id="wifi" class="alt"><div class="wrap">${L.wifi}</div></section>
+ <section id="regole"><div class="wrap">${L.regole}</div></section>
+ <figure class="photo" style="background-image:url(img/mare.jpg);margin:0"></figure>
+ <section id="rifiuti" class="alt"><div class="wrap">${waste}</div></section>
+ <section id="checkout"><div class="wrap">${L.checkout}</div></section>
+ <section id="spiagge" class="alt"><div class="wrap">
+   <div class="zonehead"><div><span class="tag">${zn}</span><h2>${L.menu.spiagge}</h2><p class="lead">${esc((k==='it'?z.intro.it:E(z.intro.en)))}</p></div><img src="${z.img}" alt="${esc(zn)}"></div>
+   ${list(z.beaches,L.beaches)}${zlinks}${list(z.todo,L.todo)}${draft}</div></section>
+ <section id="mangiare"><div class="wrap"><span class="tag">${zn}</span><h2>${L.menu.mangiare}</h2>${eat}${bars}${deliv}${!z.eat&&!z.bars?`<p class="lead">${!hasAnto?L.askRef:k==='it'?'I consigli di Antonietta arrivano presto. Nel frattempo chiedete a lei: conosce i posti migliori.':E('Antonietta’s tips are coming soon. Meanwhile just ask her: she knows the best places.')}</p>`:''}${draft}</div></section>
+ <figure class="photo" style="background-image:url(img/spiaggia.jpg);margin:0"></figure>
+ <section id="spesa" class="alt"><div class="wrap"><span class="tag">${zn}</span><h2>${L.menu.spesa}</h2>${shop}</div></section>
+ <section id="sos"><div class="wrap"><h2>${L.sosTitle}</h2>
+   <div class="sos">${nums.map(n=>`<a href="${tel(n[0])}"><b>${n[0]}</b><small>${n[1]}</small></a>`).join('')}</div>${local}</div></section>
+ <section id="contatti" class="alt"><div class="wrap"><h2>${L.contTitle}</h2><p class="lead">${L.contLead}</p>
+   <div class="cards">${person(TEAM_AHO[0],L.boss)}${z.team.map(p=>person(p,L.ref)).join('')}${hasAnto?'':`<div class="card"><h4>${L.ref}</h4><p>${L.noRef}</p></div>`}</div></div></section>`;
+ $('fnote').textContent=L.fnote;
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.l){lang=b.dataset.l;try{localStorage.setItem('wb_lang',lang)}catch(x){}render()}
+ if(b.dataset.z){zone=b.dataset.z;try{localStorage.setItem('wb_zone',zone)}catch(x){}render()}
+});
+render();
+if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t)setTimeout(()=>t.scrollIntoView(),50)}
+}
+</script>
+</body>
+</html>
