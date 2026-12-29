@@ -69,14 +69,14 @@ footer{background:var(--blue);color:#fff;padding-block:26px}footer a{color:#fff}
 <p hidden><input id="hp" name="sito" tabindex="-1" autocomplete="off" aria-label="Lasciare vuoto"></p>
 <p id="err" role="alert" hidden></p>
 <button class="go" id="go" data-t="send">Invia</button>
-<p class="hint" data-t="foto">Avete una foto? Aggiungetela all’email prima di inviarla.</p>
+<p class="hint" id="fo" data-t="foto">Avete una foto? Aggiungetela all’email prima di inviarla.</p>
 <p class="hint" data-t="priv">Usiamo questi dati solo per leggere il messaggio, rispondervi e, solo se lo scegliete, pubblicare la recensione e inviarvi le offerte. Per cancellarvi o per qualsiasi richiesta: info@clicksardegna.it</p>
 </form>
 <div class="box" id="ok" tabindex="-1" hidden><h2 id="okh">Ora premete invio</h2><p id="okm">La vostra email è già scritta: manca solo l’invio.</p><p id="okp"></p><a class="go alt" id="again" data-t="ag">Non si è aperto? Riprovate</a><button type="button" class="go alt" id="bk" data-t="bk">Torna al messaggio</button></div>
 </main>
 <footer><div class="w"><p>ClickSardegna, Mercedes Lopez<br><a href="tel:+393479155402">+39 347 9155402</a> | <a href="mailto:info@clicksardegna.it">info@clicksardegna.it</a></p></div></footer>
 <script>{
-const GOOGLE='';
+const GOOGLE='https://script.google.com/macros/s/AKfycbwqy9bLMtKcTXCxN8EUTpIsCci0UwGXYymMN9s8T11MQC62QabkG5bGayXtTzWyR9ek/exec';
 const T={it:{},
 en:{sign:"I read every message personally.",q3:"What did you like most?",p1:"The house",p2:"The view",p3:"The location",p4:"The sea",p5:"The welcome",p6:"The cleanliness",q4:"When would you like to come back?",r1:"Spring",r2:"Summer",r3:"Autumn",ch:"Come back to Sardinia at the best price",cp:"Join the Friends of ClickSardegna: book directly with us, save up to 20% compared with the booking portals and get early access to dates. Just a few emails a year, unsubscribe whenever you like.",ca:"Yes, I would like to receive your offers by email",h1:"Tell us about your holiday",sub:"A review or a suggestion: it will be a real pleasure to read every message.",q1:"What would you like to leave us?",k1:"A review",k2:"A suggestion",q2:"How many stars would you give us?",casa:"Which house did you stay in?",nome:"First and last name",mail:"Your email",pub:"You may publish my review with my first name and last initial.",foto:"Do you have a photo? Add it to the email before you send it.",priv:"We use these details only to read your message, reply to you and, only if you choose so, publish your review and send you our offers. To unsubscribe or for any request: info@clicksardegna.it",ag:"Didn’t open? Try again",send:"Send",bk:"Back to my message"},
 fr:{sign:"Je lis personnellement chaque message.",q3:"Qu’avez-vous préféré ?",p1:"La maison",p2:"La vue",p3:"L’emplacement",p4:"La mer",p5:"L’accueil",p6:"La propreté",q4:"Quand aimeriez-vous revenir ?",r1:"Printemps",r2:"Été",r3:"Automne",ch:"Revenez en Sardaigne au meilleur prix",cp:"Rejoignez les Amis de ClickSardegna : en réservant directement avec nous, économisez jusqu’à 20 % par rapport aux plateformes et découvrez les dates en avant-première. Quelques e-mails par an, désinscription à tout moment.",ca:"Oui, je souhaite recevoir vos offres par e-mail",h1:"Racontez-nous vos vacances",sub:"Un avis ou un conseil : nous lirons chacun de vos messages avec grand plaisir.",q1:"Que souhaitez-vous nous laisser ?",k1:"Un avis",k2:"Un conseil",q2:"Combien d’étoiles nous donnez-vous ?",casa:"Dans quelle maison avez-vous séjourné ?",nome:"Prénom et nom",mail:"Votre e-mail",pub:"Vous pouvez publier mon avis avec mon prénom et l’initiale de mon nom.",foto:"Vous avez une photo ? Ajoutez-la à l’e-mail avant de l’envoyer.",priv:"Nous utilisons ces données uniquement pour lire votre message, vous répondre et, uniquement si vous le choisissez, publier votre avis et vous envoyer nos offres. Pour vous désinscrire ou pour toute demande : info@clicksardegna.it",ag:"Rien ne s’est ouvert ? Réessayez",send:"Envoyer",bk:"Revenir au message"}};
@@ -106,5 +106,6 @@ const go=async()=>{$('err').hidden=true;const d=data(),B=$('go');
  if(GOOGLE){B.disabled=true;B.textContent=X[L].w;let ok=false;try{ok=(await(await fetch(GOOGLE,{method:'POST',body:JSON.stringify(d)})).json()).ok}catch(e){}B.disabled=false;B.textContent=T[L].send;if(ok){step='g';sync();return show('ok')}}
  $('again').href='mailto:info@clicksardegna.it?subject='+encodeURIComponent(`${d.tipo}: ${d.casa||'casa non indicata'}, ${d.nome}`)+'&body='+encodeURIComponent(plain(d)).replace(/%0A/g,'%0D%0A');$('again').click();step='m';sync();show('ok')};
 F.onsubmit=e=>{e.preventDefault();go()};
+$('fo').hidden=!!GOOGLE;
 $('bk').onclick=()=>show('fm');
 }</script></body></html>
