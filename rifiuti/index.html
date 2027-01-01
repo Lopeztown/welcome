@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La spazzatura ad Alghero</title>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#1d6fb8">
+<link rel="icon" href="../favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600;700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1d6fb8;--deep:#0f4a80;--sun:#ff8a4c;--ink:#10283f;--mute:#4d6378;--line:#c3d5e4;--soft:#eef6fc;
+--u:#8a4b1f;--c:#1f5fc4;--v:#1c7d3f;--s:#5d6570;--p:#f2c230}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--ink);font:18px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Josefin Sans",system-ui,sans-serif;font-weight:600;line-height:1.1;margin:0}
+.w{max-width:760px;margin:auto;padding-inline:max(18px,env(safe-area-inset-left))}
+header .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding-block:12px}
+.logo{font:400 21px "Josefin Sans",sans-serif;color:var(--blue);text-decoration:none}.logo span{font-weight:300}
+.langs{display:flex;gap:4px}.langs button{font:700 14px "Nunito Sans",sans-serif;border:1.5px solid var(--line);background:none;color:var(--ink);border-radius:22px;min-width:44px;height:44px;cursor:pointer;padding:0}
+.langs button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.hero{background:var(--deep);color:#fff}.hero .w{padding-block:30px 34px}
+h1{font-size:clamp(34px,8vw,54px)}.hero p{margin:10px 0 0;font-size:20px;max-width:34em}
+main{padding-block:28px 60px}h2{font-size:clamp(27px,6vw,36px);color:var(--blue);margin:44px 0 14px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pick button{border:3px solid var(--line);background:#fff;color:var(--ink);border-radius:18px;padding:18px 8px;font:800 19px "Nunito Sans",sans-serif;cursor:pointer;display:grid;gap:8px;justify-items:center}
+.pick svg{width:56px;height:56px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.pick button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.zone{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.zq{font-weight:700;margin:20px 0 0}
+.zone button{min-height:48px;padding:8px 18px;border:2px solid var(--line);border-radius:24px;background:#fff;color:var(--ink);font:700 17px "Nunito Sans",sans-serif;cursor:pointer}
+.zone button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.now{background:var(--soft);border:3px solid var(--blue);border-radius:22px;padding:22px 20px;margin-top:28px}
+.now small{display:block;font-weight:800;color:var(--blue);font-size:17px}.now .when{font:600 clamp(25px,6vw,33px)/1.15 "Josefin Sans",sans-serif;margin:6px 0 14px}
+.now p{margin:14px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;border-radius:12px;color:#fff;font-weight:800;padding:8px 14px;line-height:1.2}
+.now .chip{font-size:22px;padding:12px 18px}
+.u{background:var(--u)}.c{background:var(--c)}.v{background:var(--v)}.s{background:var(--s)}.p{background:var(--p);color:#2b2200}.n{background:#fff;color:var(--mute);border:2px dashed var(--line)}
+ol.steps{list-style:none;padding:0;margin:0;display:grid;gap:12px;counter-reset:a}
+.steps li{counter-increment:a;display:grid;grid-template-columns:46px 1fr;gap:14px;align-items:start}
+.steps li:before{content:counter(a);width:46px;height:46px;border-radius:50%;background:var(--blue);color:#fff;font:700 24px/48px "Josefin Sans",sans-serif;text-align:center}
+.steps b{display:block;font-size:20px}
+.cal{border:2px solid var(--line);border-radius:18px;overflow:hidden}
+.cal div.r{display:grid;grid-template-columns:minmax(0,11.5em) 1fr;gap:10px;align-items:center;padding:12px 16px;border-top:1px solid var(--line)}
+.cal div.r:first-child{border-top:0}.cal .r.on{background:#fff3e9}.cal .r b{font-size:18px}
+.cal em{display:block;font-style:normal;font-weight:800;font-size:14px;color:#a8440a}
+.hint{color:var(--mute);font-size:16px;margin:12px 0 0}.hint a,.list a,.rule a{color:inherit;font-weight:700}
+.what{display:grid;gap:12px}.what div{border-radius:16px;border:2px solid var(--line);padding:14px 16px}
+.what .chip{margin-bottom:8px}.what p{margin:0}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:10px}.list li{padding-left:38px;position:relative;font-size:19px}
+.list li:before{content:"";position:absolute;left:2px;top:3px;width:22px;height:22px;border:2.5px solid var(--blue);border-radius:6px}
+.list li:after{content:"";position:absolute;left:10px;top:5px;width:6px;height:13px;border:solid var(--blue);border-width:0 3px 3px 0;transform:rotate(42deg)}
+.rule{background:var(--deep);color:#fff;border-radius:20px;padding:22px 20px;margin-top:40px}.rule h2{color:#fff;margin:0 0 10px}.rule p{margin:0 0 8px}.rule p:last-child{margin:0}
+.dep{background:var(--blue);color:#fff;border-radius:20px;padding:20px;margin-top:20px;font-size:20px;font-weight:700}
+.btn{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:27px;padding:8px 22px;border:2px solid var(--blue);color:var(--blue);font-weight:800;text-decoration:none;text-align:center;margin-top:16px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:15px;padding-block:20px 34px}
+@media(max-width:520px){.cal div.r{grid-template-columns:1fr;gap:8px}.langs button{min-width:42px}}
+@media print{header,.pick,.zone,.zq,.now,.btn,.q{display:none}body{font-size:13pt}h2{margin:14px 0 8px}.chip,.rule,.dep,.hero,.steps li:before{print-color-adjust:exact;-webkit-print-color-adjust:exact}.cal .r.on{background:none}.cal em{display:none}}
+</style></head><body>
+<header><div class="w"><a class="logo" href="https://www.clicksardegna.it">CLICK<span>SARDEGNA</span></a><div class="langs" id="langs"></div></div></header>
+<div class="hero"><div class="w"><h1 data-t="h1"></h1><p data-t="sub"></p></div></div>
+<main class="w">
+<h2 class="q" style="margin-top:0" data-t="q"></h2>
+<div class="pick"><button id="bA" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h14v17M3 21h18M9 8h2M13 8h2M9 12h2M13 12h2M10 21v-4h4v4"/></svg><span data-t="apt"></span></button>
+<button id="bV" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M5 10v11h14V10M10 21v-6h4v6"/></svg><span data-t="villa"></span></button></div>
+<div id="body" hidden>
+<p class="zq" data-t="zq"></p><div class="zone" id="zone"></div>
+<section class="now" aria-live="polite"><small id="nL"></small><div class="when" id="nW"></div><div class="chips" id="nC"></div><p id="nP"></p></section>
+<h2 data-t="howT"></h2><ol class="steps" id="steps"></ol>
+<h2 data-t="calT"></h2><div class="cal" id="cal"></div><p class="hint" id="calH"></p><a class="btn" href="https://www.differenziamoalghero.it/calendario" target="_blank" rel="noopener" data-t="off"></a>
+<h2 data-t="whatT"></h2><div class="what" id="what"></div>
+<section class="rule"><h2 data-t="ruleT"></h2><div id="rule"></div></section>
+<h2 data-t="outT"></h2><p data-t="outP" style="margin:0 0 14px"></p><ul class="list" id="out"></ul><div class="dep" id="dep" hidden></div>
+<h2 data-t="leftT"></h2><div id="left"></div><a class="btn" href="https://www.differenziamoalghero.it/centri-di-raccolta" target="_blank" rel="noopener" data-t="eco"></a>
+</div></main>
+<footer><div class="w" data-t="foot"></div></footer>
+<script>
+// Calendario utenze domestiche, differenziamoalghero.it, verificato il 01/01/2027. Chiave = giorno in cui passa il camion (0 = domenica).
+const CAL={0:[],1:['u'],2:['c'],3:['u','v'],4:['s'],5:['p'],6:['u']};
+const T={
+it:{h1:'La spazzatura ad Alghero',sub:'Ogni giorno si raccoglie un rifiuto diverso. Qui trovate cosa mettere fuori, quando e dove.',q:'Dove alloggiate?',apt:'Appartamento',villa:'Villa',zq:'In quale zona?',city:'Città e Fertilia',old:'Centro storico',agro:'Campagna e borgate',
+n:{u:'Umido',c:'Carta e cartone',v:'Vetro',s:'Secco',p:'Plastica e lattine'},none:'Niente',
+eve:d=>d+' sera',mor:d=>d+' mattina',hE:'dalle 20:00 alle 4:00',hO:'dalle 6:00 alle 9:00',hA:'entro le 8:30',nowL:'Cosa mettere fuori adesso',nextL:'La prossima volta',
+where:{a:'Dove: fuori dal portone del palazzo.',v:'Dove: fuori dal cancello della villa.'},only:'Solo questo. Gli altri rifiuti aspettano il loro giorno.',
+howT:'Come si fa',steps:{a:[['Separate i rifiuti','In casa, ogni rifiuto nel suo contenitore.'],['Portateli fuori nel giorno giusto','Fuori dal portone del palazzo, solo il rifiuto di quel giorno e solo in quell’orario.'],['Riprendete il contenitore vuoto','Dopo la raccolta riportatelo in casa.']],v:[['Separate i rifiuti','Ogni rifiuto nel suo bidone.'],['Portate fuori il bidone giusto','Fuori dal cancello, solo il bidone di quel giorno e solo in quell’orario.'],['Riprendete il bidone vuoto','Dopo la raccolta riportatelo dentro il cancello.']]},
+calT:'Il calendario',calH:'Nei giorni festivi il servizio può cambiare: controllate il calendario del Comune.',off:'Calendario ufficiale del Comune',today:'Adesso',
+whatT:'Cosa va dove',what:{u:'Avanzi di cibo, bucce, fondi di caffè, tovaglioli sporchi. In sacchetti compostabili ben chiusi.',c:'Giornali, scatole, cartoni, sacchetti di carta. Senza sacchetti di plastica.',p:'Bottiglie, flaconi, vaschette, pellicole, lattine, barattoli di metallo.',v:'Bottiglie, barattoli e vasetti. Sfusi, senza sacchetto.',s:'Tutto quello che non si ricicla: pannolini, mozziconi, spugne, ceramica rotta.'},
+ruleT:'È una regola del Comune',rule:['È il regolamento del Comune di Alghero. Non lo decidiamo noi e non possiamo fare eccezioni.','In strada non ci sono più cassonetti né punti di raccolta mobili: la spazzatura si ritira solo davanti a casa, anche in campagna.','Chi mette fuori i rifiuti nel giorno o nell’orario sbagliato può ricevere una multa.'],
+outT:'Prima di partire',outP:'Lasciate la casa come l’avete trovata.',out:['Nessuna spazzatura in casa','Frigorifero vuoto, senza alimenti','Piatti in lavastoviglie, se c’è'],outB:['Rifiuti separati, ognuno nel suo contenitore','Frigorifero senza alimenti','Piatti usati in lavastoviglie o nel lavello'],
+dep:'Se troviamo spazzatura in casa o il frigorifero pieno di cibo, tratteniamo il deposito cauzionale.',
+leftT:'Partite e avete ancora rifiuti?',left:['<b>Carta, plastica, lattine e vetro:</b> portateli in un centro di raccolta del Comune.','<b>Umido e secco:</b> i centri di raccolta non li prendono. Metteteli fuori nei loro giorni, prima della partenza. Se non fate in tempo, scrivete al vostro referente locale.'],eco:'Centri di raccolta: indirizzi e orari',foot:'Valido per le case nel comune di Alghero. Avete un dubbio? Chiedete al vostro referente ClickSardegna.'},
+en:{h1:'Rubbish in Alghero',sub:'A different type of waste is collected each day. Here is what to put out, when and where.',q:'Where are you staying?',apt:'Apartment',villa:'Villa',zq:'Which area?',city:'Town and Fertilia',old:'Old town',agro:'Countryside and villages',
+n:{u:'Food waste',c:'Paper and cardboard',v:'Glass',s:'General waste',p:'Plastic and cans'},none:'Nothing',
+eve:d=>d+' evening',mor:d=>d+' morning',hE:'from 20:00 to 04:00',hO:'from 06:00 to 09:00',hA:'by 08:30',nowL:'What to put out now',nextL:'Next time',
+where:{a:'Where: outside the main door of the building.',v:'Where: outside the villa gate.'},only:'Only this. Everything else waits for its own day.',
+howT:'How it works',steps:{a:[['Sort your waste','Indoors, each type in its own container.'],['Take it out on the right day','Outside the main door of the building: only that day’s waste, only at that time.'],['Bring the empty container back','Take it back inside after collection.']],v:[['Sort your waste','Each type in its own bin.'],['Take out the right bin','Outside the gate: only that day’s bin, only at that time.'],['Bring the empty bin back','Take it back inside the gate after collection.']]},
+calT:'The calendar',calH:'Collections may change on public holidays: please check the council calendar.',off:'Official council calendar',today:'Now',
+whatT:'What goes where',what:{u:'Leftovers, peelings, coffee grounds, dirty napkins. In tightly closed compostable bags.',c:'Newspapers, boxes, cardboard, paper bags. No plastic bags.',p:'Bottles, containers, trays, film, drink cans, food tins.',v:'Bottles and jars. Loose, no bag.',s:'Anything that cannot be recycled: nappies, cigarette butts, sponges, broken crockery.'},
+ruleT:'This is a council rule',rule:['These are the regulations of the Municipality of Alghero. We do not decide them and cannot make exceptions.','There are no street bins or mobile collection points any more: rubbish is only collected outside the house, in the countryside too.','Putting waste out on the wrong day or at the wrong time may lead to a fine.'],
+outT:'Before you leave',outP:'Leave the house as you found it.',out:['No rubbish in the house','Fridge empty, no food left','Dishes in the dishwasher, if there is one'],outB:['Waste sorted, each type in its own container','No food left in the fridge','Used dishes in the dishwasher or in the sink'],
+dep:'If we find rubbish in the house or a fridge full of food, we will keep the security deposit.',
+leftT:'Leaving with rubbish left over?',left:['<b>Paper, plastic, cans and glass:</b> take them to a council recycling centre.','<b>Food waste and general waste:</b> recycling centres do not accept them. Put them out on their own days, before you leave. If you run out of time, message your local contact.'],eco:'Recycling centres: addresses and hours',foot:'For houses in the municipality of Alghero. Any doubts? Ask your ClickSardegna contact.'},
+de:{h1:'Müll in Alghero',sub:'Jeden Tag wird eine andere Müllsorte abgeholt. Hier sehen Sie, was Sie wann und wo hinausstellen.',q:'Wo wohnen Sie?',apt:'Wohnung',villa:'Villa',zq:'In welcher Gegend?',city:'Stadt und Fertilia',old:'Altstadt',agro:'Land und Ortsteile',
+n:{u:'Biomüll',c:'Papier und Karton',v:'Glas',s:'Restmüll',p:'Plastik und Dosen'},none:'Nichts',
+eve:d=>d+'abend',mor:d=>d+'morgen',hE:'von 20:00 bis 4:00 Uhr',hO:'von 6:00 bis 9:00 Uhr',hA:'bis 8:30 Uhr',nowL:'Das kommt jetzt hinaus',nextL:'Nächstes Mal',
+where:{a:'Wo: vor die Haustür des Gebäudes.',v:'Wo: vor das Tor der Villa.'},only:'Nur das. Alles andere wartet auf seinen Tag.',
+howT:'So geht es',steps:{a:[['Müll trennen','In der Wohnung, jede Sorte in ihren Behälter.'],['Am richtigen Tag hinausbringen','Vor die Haustür des Gebäudes: nur den Müll dieses Tages, nur zur angegebenen Zeit.'],['Leeren Behälter zurückholen','Nach der Abholung wieder in die Wohnung bringen.']],v:[['Müll trennen','Jede Sorte in ihre Tonne.'],['Die richtige Tonne hinausstellen','Vor das Tor: nur die Tonne dieses Tages, nur zur angegebenen Zeit.'],['Leere Tonne zurückholen','Nach der Abholung wieder hinter das Tor stellen.']]},
+calT:'Der Kalender',calH:'An Feiertagen kann sich die Abholung ändern: Bitte prüfen Sie den Kalender der Gemeinde.',off:'Offizieller Kalender der Gemeinde',today:'Jetzt',
+whatT:'Was gehört wohin',what:{u:'Essensreste, Schalen, Kaffeesatz, schmutzige Servietten. In gut verschlossenen kompostierbaren Beuteln.',c:'Zeitungen, Schachteln, Kartons, Papiertüten. Ohne Plastikbeutel.',p:'Flaschen, Behälter, Schalen, Folien, Getränke- und Konservendosen.',v:'Flaschen und Gläser. Lose, ohne Beutel.',s:'Alles, was nicht recycelt wird: Windeln, Zigarettenstummel, Schwämme, zerbrochenes Geschirr.'},
+ruleT:'Das schreibt die Gemeinde vor',rule:['Das ist die Verordnung der Gemeinde Alghero. Wir legen sie nicht fest und können keine Ausnahmen machen.','Auf der Straße gibt es keine Container und keine mobilen Sammelstellen mehr: Der Müll wird nur vor dem Haus abgeholt, auch auf dem Land.','Wer Müll am falschen Tag oder zur falschen Zeit hinausstellt, kann ein Bußgeld bekommen.'],
+outT:'Vor der Abreise',outP:'Hinterlassen Sie das Haus so, wie Sie es vorgefunden haben.',out:['Kein Müll im Haus','Kühlschrank leer, keine Lebensmittel','Geschirr in der Spülmaschine, falls vorhanden'],outB:['Müll getrennt, jede Sorte in ihrem Behälter','Keine Lebensmittel im Kühlschrank','Benutztes Geschirr in der Spülmaschine oder in der Spüle'],
+dep:'Finden wir Müll im Haus oder einen Kühlschrank voller Lebensmittel, behalten wir die Kaution ein.',
+leftT:'Noch Müll bei der Abreise?',left:['<b>Papier, Plastik, Dosen und Glas:</b> Bringen Sie sie zu einem Wertstoffhof der Gemeinde.','<b>Biomüll und Restmüll:</b> Die Wertstoffhöfe nehmen sie nicht an. Stellen Sie sie vor der Abreise an ihren Tagen hinaus. Wenn die Zeit nicht reicht, schreiben Sie Ihrem Ansprechpartner vor Ort.'],eco:'Wertstoffhöfe: Adressen und Zeiten',foot:'Gilt für Häuser in der Gemeinde Alghero. Fragen? Wenden Sie sich an Ihren ClickSardegna-Ansprechpartner.'},
+fr:{h1:'Les poubelles à Alghero',sub:'Chaque jour, on ramasse un déchet différent. Voici quoi sortir, quand et où.',q:'Où logez-vous ?',apt:'Appartement',villa:'Villa',zq:'Dans quelle zone ?',city:'Ville et Fertilia',old:'Centre historique',agro:'Campagne et hameaux',
+n:{u:'Déchets alimentaires',c:'Papier et carton',v:'Verre',s:'Non recyclable',p:'Plastique et canettes'},none:'Rien',
+eve:d=>d+' soir',mor:d=>d+' matin',hE:'de 20 h à 4 h',hO:'de 6 h à 9 h',hA:'avant 8 h 30',nowL:'À sortir maintenant',nextL:'La prochaine fois',
+where:{a:'Où : devant la porte de l’immeuble.',v:'Où : devant le portail de la villa.'},only:'Uniquement cela. Les autres déchets attendent leur jour.',
+howT:'Comment faire',steps:{a:[['Triez les déchets','Dans l’appartement, chaque type dans son bac.'],['Sortez-les le bon jour','Devant la porte de l’immeuble : uniquement le déchet du jour, uniquement à l’heure indiquée.'],['Récupérez le bac vide','Rentrez-le après la collecte.']],v:[['Triez les déchets','Chaque type dans sa poubelle.'],['Sortez la bonne poubelle','Devant le portail : uniquement la poubelle du jour, uniquement à l’heure indiquée.'],['Récupérez la poubelle vide','Rentrez-la derrière le portail après la collecte.']]},
+calT:'Le calendrier',calH:'La collecte peut changer les jours fériés : consultez le calendrier de la commune.',off:'Calendrier officiel de la commune',today:'Maintenant',
+whatT:'Quoi mettre où',what:{u:'Restes de repas, épluchures, marc de café, serviettes sales. Dans des sacs compostables bien fermés.',c:'Journaux, boîtes, cartons, sacs en papier. Sans sac plastique.',p:'Bouteilles, flacons, barquettes, films, canettes, boîtes de conserve.',v:'Bouteilles, bocaux et pots. En vrac, sans sac.',s:'Tout ce qui ne se recycle pas : couches, mégots, éponges, vaisselle cassée.'},
+ruleT:'C’est une règle de la commune',rule:['C’est le règlement de la commune d’Alghero. Ce n’est pas nous qui le décidons et nous ne pouvons pas faire d’exception.','Il n’y a plus de conteneurs dans la rue ni de points de collecte mobiles : les déchets sont ramassés uniquement devant la maison, même à la campagne.','Sortir les déchets le mauvais jour ou à la mauvaise heure peut entraîner une amende.'],
+outT:'Avant de partir',outP:'Laissez la maison comme vous l’avez trouvée.',out:['Aucun déchet dans la maison','Réfrigérateur vide, sans aliments','Vaisselle dans le lave-vaisselle, s’il y en a un'],outB:['Déchets triés, chaque type dans son bac','Aucun aliment dans le réfrigérateur','Vaisselle utilisée dans le lave-vaisselle ou dans l’évier'],
+dep:'Si nous trouvons des déchets dans la maison ou un réfrigérateur plein de nourriture, nous conservons la caution.',
+leftT:'Il vous reste des déchets au départ ?',left:['<b>Papier, plastique, canettes et verre :</b> apportez-les dans une déchetterie de la commune.','<b>Déchets alimentaires et non recyclables :</b> les déchetteries ne les acceptent pas. Sortez-les leurs jours de collecte, avant le départ. Si vous n’avez pas le temps, écrivez à votre contact sur place.'],eco:'Déchetteries : adresses et horaires',foot:'Valable pour les maisons de la commune d’Alghero. Un doute ? Demandez à votre contact ClickSardegna.'},
+es:{h1:'La basura en Alghero',sub:'Cada día se recoge un residuo distinto. Aquí veis qué sacar, cuándo y dónde.',q:'¿Dónde os alojáis?',apt:'Apartamento',villa:'Villa',zq:'¿En qué zona?',city:'Ciudad y Fertilia',old:'Casco antiguo',agro:'Campo y aldeas',
+n:{u:'Orgánico',c:'Papel y cartón',v:'Vidrio',s:'Resto',p:'Plástico y latas'},none:'Nada',
+eve:d=>d+' por la noche',mor:d=>d+' por la mañana',hE:'de 20:00 a 4:00',hO:'de 6:00 a 9:00',hA:'antes de las 8:30',nowL:'Qué sacar ahora',nextL:'La próxima vez',
+where:{a:'Dónde: fuera del portal del edificio.',v:'Dónde: fuera de la verja de la villa.'},only:'Solo esto. Los demás residuos esperan su día.',
+howT:'Cómo se hace',steps:{a:[['Separad la basura','En casa, cada residuo en su contenedor.'],['Sacadla el día correcto','Fuera del portal del edificio: solo el residuo de ese día y solo en ese horario.'],['Recoged el contenedor vacío','Después de la recogida, volved a meterlo en casa.']],v:[['Separad la basura','Cada residuo en su cubo.'],['Sacad el cubo correcto','Fuera de la verja: solo el cubo de ese día y solo en ese horario.'],['Recoged el cubo vacío','Después de la recogida, volved a meterlo dentro de la verja.']]},
+calT:'El calendario',calH:'En los días festivos el servicio puede cambiar: consultad el calendario del Ayuntamiento.',off:'Calendario oficial del Ayuntamiento',today:'Ahora',
+whatT:'Qué va en cada sitio',what:{u:'Restos de comida, pieles, posos de café, servilletas sucias. En bolsas compostables bien cerradas.',c:'Periódicos, cajas, cartones, bolsas de papel. Sin bolsas de plástico.',p:'Botellas, envases, bandejas, film, latas de bebida y de conserva.',v:'Botellas y tarros. Sueltos, sin bolsa.',s:'Todo lo que no se recicla: pañales, colillas, esponjas, loza rota.'},
+ruleT:'Es una norma del Ayuntamiento',rule:['Es el reglamento del Ayuntamiento de Alghero. No lo decidimos nosotros y no podemos hacer excepciones.','En la calle ya no hay contenedores ni puntos de recogida móviles: la basura se recoge solo delante de casa, también en el campo.','Quien saque la basura el día o a la hora equivocada puede recibir una multa.'],
+outT:'Antes de marcharos',outP:'Dejad la casa como la encontrasteis.',out:['Nada de basura en casa','Frigorífico vacío, sin alimentos','Platos en el lavavajillas, si lo hay'],outB:['Residuos separados, cada uno en su contenedor','Frigorífico sin alimentos','Platos usados en el lavavajillas o en el fregadero'],
+dep:'Si encontramos basura en casa o el frigorífico lleno de comida, retendremos la fianza.',
+leftT:'¿Os marcháis y aún tenéis basura?',left:['<b>Papel, plástico, latas y vidrio:</b> llevadlos a un punto limpio del Ayuntamiento.','<b>Orgánico y resto:</b> los puntos limpios no los aceptan. Sacadlos en sus días, antes de marcharos. Si no os da tiempo, escribid a vuestro contacto local.'],eco:'Puntos limpios: direcciones y horarios',foot:'Válido para las casas del municipio de Alghero. ¿Alguna duda? Preguntad a vuestro contacto de ClickSardegna.'},
+pl:{h1:'Śmieci w Alghero',sub:'Każdego dnia odbierany jest inny rodzaj odpadów. Tu sprawdzicie, co wystawić, kiedy i gdzie.',q:'Gdzie mieszkacie?',apt:'Apartament',villa:'Willa',zq:'W jakiej okolicy?',city:'Miasto i Fertilia',old:'Stare miasto',agro:'Tereny wiejskie i osady',
+n:{u:'Bioodpady',c:'Papier i karton',v:'Szkło',s:'Zmieszane',p:'Plastik i puszki'},none:'Nic',
+eve:d=>d+' wieczorem',mor:d=>d+' rano',hE:'od 20:00 do 4:00',hO:'od 6:00 do 9:00',hA:'do 8:30',nowL:'Co wystawić teraz',nextL:'Następnym razem',
+where:{a:'Gdzie: przed drzwiami wejściowymi budynku.',v:'Gdzie: przed bramą willi.'},only:'Tylko to. Pozostałe odpady czekają na swój dzień.',
+howT:'Jak to zrobić',steps:{a:[['Posegregujcie śmieci','W mieszkaniu, każdy rodzaj do swojego pojemnika.'],['Wynieście je we właściwym dniu','Przed drzwi wejściowe budynku: tylko odpady z tego dnia i tylko w podanych godzinach.'],['Zabierzcie pusty pojemnik','Po odbiorze wnieście go z powrotem do mieszkania.']],v:[['Posegregujcie śmieci','Każdy rodzaj do swojego kosza.'],['Wystawcie właściwy kosz','Przed bramę: tylko kosz z tego dnia i tylko w podanych godzinach.'],['Zabierzcie pusty kosz','Po odbiorze wstawcie go z powrotem za bramę.']]},
+calT:'Kalendarz',calH:'W dni świąteczne odbiór może się zmienić: sprawdźcie kalendarz gminy.',off:'Oficjalny kalendarz gminy',today:'Teraz',
+whatT:'Co gdzie wyrzucić',what:{u:'Resztki jedzenia, obierki, fusy z kawy, brudne serwetki. W dobrze zamkniętych workach kompostowalnych.',c:'Gazety, pudełka, kartony, torby papierowe. Bez plastikowych worków.',p:'Butelki, pojemniki, tacki, folia, puszki po napojach i konserwach.',v:'Butelki i słoiki. Luzem, bez worka.',s:'Wszystko, czego nie da się przetworzyć: pieluchy, niedopałki, gąbki, potłuczona ceramika.'},
+ruleT:'To przepis gminy',rule:['To regulamin gminy Alghero. Nie my o nim decydujemy i nie możemy robić wyjątków.','Na ulicach nie ma już kontenerów ani mobilnych punktów zbiórki: śmieci odbierane są tylko sprzed domu, także na wsi.','Za wystawienie śmieci w złym dniu lub o złej godzinie grozi mandat.'],
+outT:'Przed wyjazdem',outP:'Zostawcie dom w takim stanie, w jakim go zastaliście.',out:['Żadnych śmieci w domu','Pusta lodówka, bez jedzenia','Naczynia w zmywarce, jeśli jest'],outB:['Odpady posegregowane, każdy rodzaj w swoim pojemniku','Lodówka bez jedzenia','Użyte naczynia w zmywarce lub w zlewie'],
+dep:'Jeśli znajdziemy śmieci w domu lub lodówkę pełną jedzenia, zatrzymamy kaucję.',
+leftT:'Wyjeżdżacie i zostały śmieci?',left:['<b>Papier, plastik, puszki i szkło:</b> zawieźcie je do gminnego punktu zbiórki.','<b>Bioodpady i zmieszane:</b> punkty zbiórki ich nie przyjmują. Wystawcie je w ich dniach, przed wyjazdem. Jeśli nie zdążycie, napiszcie do waszej osoby kontaktowej na miejscu.'],eco:'Punkty zbiórki: adresy i godziny',foot:'Dotyczy domów w gminie Alghero. Macie pytania? Zapytajcie waszą osobę kontaktową ClickSardegna.'}};
+const P=new URLSearchParams(location.search),$=i=>document.getElementById(i),L=Object.keys(T);
+let store={};try{store=JSON.parse(localStorage.rifiuti||'{}')}catch(e){}
+let lang=L.find(l=>l===P.get('l'))||store.l||L.find(l=>(navigator.language||'').startsWith(l))||'en';
+let casa={appartamento:'a',villa:'v'}[P.get('casa')]||null;
+let zona=['citta','centro','campagna'].includes(P.get('zona'))?P.get('zona'):null;
+const AIR=P.get('canale')==='airbnb';
+const Z={a:['citta','centro'],v:['campagna','citta']},ZN={citta:'city',centro:'old',campagna:'agro'};
+const day=i=>{let s=new Intl.DateTimeFormat(lang,{weekday:'long',timeZone:'UTC'}).format(new Date(Date.UTC(2027,0,3+i)));return s[0].toUpperCase()+s.slice(1)};
+function rome(){const t=P.get('prova');if(t){const d=new Date(t+'Z');return{g:d.getUTCDay(),h:d.getUTCHours()+d.getUTCMinutes()/60}}
+ const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Rome',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,+x.value]));
+ return{g:new Date(Date.UTC(p.year,p.month-1,p.day)).getUTCDay(),h:p.hour+p.minute/60}}
+// prossimo camion ancora raggiungibile: in città si espone dalle 20 della sera prima alle 4, in centro 6-9, in campagna entro le 8:30
+function next(){const{g,h}=rome(),lim={citta:4,centro:9,campagna:8.5}[zona];let k=h<lim?0:1;while(!CAL[(g+k)%7].length)k++;
+ const open=zona==='citta'?(k===0||(k===1&&h>=20)):k===0&&(zona!=='centro'||h>=6);return{d:(g+k)%7,open}}
+const label=d=>zona==='citta'?T[lang].eve(day((d+6)%7)):T[lang].mor(day(d)),hours=()=>T[lang][{citta:'hE',centro:'hO',campagna:'hA'}[zona]];
+const chip=x=>`<span class="chip ${x}">${T[lang].n[x]}</span>`;
+function draw(){const t=T[lang];document.documentElement.lang=lang;document.title=t.h1;
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
+ $('langs').innerHTML=L.map(l=>`<button type="button" data-l="${l}" aria-pressed="${l===lang}">${l.toUpperCase()}</button>`).join('');
+ $('bA').setAttribute('aria-pressed',casa==='a');$('bV').setAttribute('aria-pressed',casa==='v');$('body').hidden=!casa;if(!casa)return;
+ if(!Z[casa].includes(zona))zona=Z[casa][0];
+ $('zone').innerHTML=Z[casa].map(z=>`<button type="button" data-z="${z}" aria-pressed="${z===zona}">${t[ZN[z]]}</button>`).join('');
+ const n=next();$('nL').textContent=n.open?t.nowL:t.nextL;$('nW').textContent=label(n.d)+', '+hours();$('nC').innerHTML=CAL[n.d].map(chip).join('');$('nP').innerHTML=`<b>${t.where[casa]}</b><br>${t.only}`;
+ $('steps').innerHTML=t.steps[casa].map(s=>`<li><div><b>${s[0]}</b>${s[1]}</div></li>`).join('');
+ const o=zona==='citta'?[1,2,3,4,5,6,0]:[1,2,3,4,5,6,0];
+ $('cal').innerHTML=o.map(d=>`<div class="r${n.open&&d===n.d?' on':''}"><b>${label(d)}${n.open&&d===n.d?`<em>${t.today}</em>`:''}</b><span class="chips">${CAL[d].map(chip).join('')||`<span class="chip n">${t.none}</span>`}</span></div>`).join('');
+ $('calH').innerHTML=`<b>${hours()[0].toUpperCase()+hours().slice(1)}. ${t.where[casa]}</b><br>${t.calH}`;
+ $('what').innerHTML=['u','c','p','v','s'].map(x=>`<div>${chip(x)}<p>${t.what[x]}</p></div>`).join('');
+ $('rule').innerHTML=t.rule.map(x=>`<p>${x}</p>`).join('');
+ $('out').innerHTML=(AIR?t.outB:t.out).map(x=>`<li>${x}</li>`).join('');$('dep').hidden=AIR;$('dep').textContent=t.dep;
+ $('left').innerHTML=t.left.map(x=>`<p>${x}</p>`).join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.l){lang=b.dataset.l;try{localStorage.rifiuti=JSON.stringify({l:lang})}catch(x){}}
+ else if(b.dataset.z)zona=b.dataset.z;else if(b.id==='bA'||b.id==='bV'){casa=b.id==='bA'?'a':'v';zona=null}draw()});
+draw();setInterval(draw,6e5);
+</script></body></html>
