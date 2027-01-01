@@ -164,6 +164,8 @@ let waste='';
 let casa={appartamento:'a',villa:'v'}[P.get('casa')]||null;
 let zona=['citta','centro','campagna'].includes(P.get('zona'))?P.get('zona'):null;
 const AIR=P.get('canale')==='airbnb';
+// Airbnb (regole 20/11/2026): niente richieste alla partenza, solo informazioni sulla raccolta
+if(AIR)document.querySelectorAll('[data-t=outT],[data-t=outP],#out,[data-t=leftT],#left').forEach(e=>e.style.display='none');
 const Z={a:['citta','centro'],v:['campagna','citta']},ZN={citta:'city',centro:'old',campagna:'agro'};
 const day=i=>{let s=new Intl.DateTimeFormat(lang,{weekday:'long',timeZone:'UTC'}).format(new Date(Date.UTC(2027,0,3+i)));return s[0].toUpperCase()+s.slice(1)};
 function rome(){const t=P.get('prova');if(t){const d=new Date(t+'Z');return{g:d.getUTCDay(),h:d.getUTCHours()+d.getUTCMinutes()/60}}
